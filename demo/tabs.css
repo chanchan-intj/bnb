@@ -1,0 +1,195 @@
+/* Written by gen/tabs.py. The other screens wear the room of the character picked on the home screen.
+   The phone takes the same look; its own sizes are at the end. */
+:root[data-who=alei][data-theme=light]{--ground:#EFE6D8;--stage:#EFE6D8;--panel:rgba(251,246,236,.95);--raised:rgba(251,246,236,.95);--sunk:#EFE4D2;--cell:rgba(255,251,243,.75);--off:#CBB9A6;--ink:#2A1C24;--soft:#75616A;--rose:#A8382F;--on-rose:#FCF1DC;--fill:#64202F;--on-fill:#FCF1DC;--accent-ink:#64202F;--next:#EBDCD3;--on-next:#2A1C24;--next-soft:#64202F;--next-on:#64202F;--sh:rgba(40,14,20,.34);--line:rgba(150,116,60,.30);--title:'Cafe24 ClassicType','Bookk Myungjo Light',serif;--title-w:400;--body:'Bookk Myungjo Light';--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M13 1H51V5C51 9.500 54.500 13 59 13H63V51H59C54.500 51 51 54.500 51 59V63H13V59C13 54.500 9.500 51 5 51H1V13H5C9.500 13 13 9.500 13 5Z' fill='%23FBF6EC' fill-opacity='.95' stroke='%23A98746' stroke-width='1.500'/%3E%3Cpath d='M17 5H47C47.500 11.500 52.500 16.500 59 17V47C52.500 47.500 47.500 52.500 47 59H17C16.500 52.500 11.500 47.500 5 47V17C11.500 16.500 16.500 11.500 17 5Z' fill='none' stroke='%23A98746' stroke-width='.800' stroke-opacity='.700'/%3E%3C/svg%3E");--flourish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='12' viewBox='0 0 380 12' preserveAspectRatio='none'%3E%3Cg stroke='%23A98746' stroke-width='1' fill='none'%3E%3Cpath d='M0 6H168M212 6H380'/%3E%3Cpath d='M168 6c6-6 12-4 12 0s-6 5-7 1M212 6c-6-6-12-4-12 0s6 5 7 1'/%3E%3C/g%3E%3Cpath d='M190 1l5 5-5 5-5-5z' fill='%23A98746'/%3E%3C/svg%3E");--rule:#A98746;--mat:#FFFBF3}
+:root[data-who=alei][data-theme=light] body{background:var(--ground) linear-gradient(rgba(248,240,228,.34),rgba(248,240,228,.34)),url(rooms/bg_alei-light.webp) center/cover;background:linear-gradient(rgba(248,240,228,.34),rgba(248,240,228,.34)),url(rooms/bg_alei-light.webp) center/cover fixed var(--ground)}
+:root[data-who=alei][data-theme=dark]{--ground:#160A11;--stage:#160A11;--panel:rgba(31,15,23,.93);--raised:rgba(31,15,23,.93);--sunk:#38202B;--cell:rgba(62,36,48,.55);--off:#5E4A50;--ink:#F5EBDD;--soft:#C3AEA6;--rose:#F08C6C;--on-rose:#2A1208;--fill:#D8B574;--on-fill:#2A1208;--accent-ink:#EBCB90;--next:#46303A;--on-next:#F5EBDD;--next-soft:#EBCB90;--next-on:#D8B574;--sh:rgba(0,0,0,.55);--line:rgba(216,181,116,.28);--title:'Cafe24 ClassicType','Bookk Myungjo Light',serif;--title-w:400;--body:'Bookk Myungjo Light';--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M13 1H51V5C51 9.500 54.500 13 59 13H63V51H59C54.500 51 51 54.500 51 59V63H13V59C13 54.500 9.500 51 5 51H1V13H5C9.500 13 13 9.500 13 5Z' fill='%231F0F17' fill-opacity='.93' stroke='%23D2AE6C' stroke-width='1.500'/%3E%3Cpath d='M17 5H47C47.500 11.500 52.500 16.500 59 17V47C52.500 47.500 47.500 52.500 47 59H17C16.500 52.500 11.500 47.500 5 47V17C11.500 16.500 16.500 11.500 17 5Z' fill='none' stroke='%23D2AE6C' stroke-width='.800' stroke-opacity='.700'/%3E%3C/svg%3E");--flourish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='12' viewBox='0 0 380 12' preserveAspectRatio='none'%3E%3Cg stroke='%23D2AE6C' stroke-width='1' fill='none'%3E%3Cpath d='M0 6H168M212 6H380'/%3E%3Cpath d='M168 6c6-6 12-4 12 0s-6 5-7 1M212 6c-6-6-12-4-12 0s6 5 7 1'/%3E%3C/g%3E%3Cpath d='M190 1l5 5-5 5-5-5z' fill='%23D2AE6C'/%3E%3C/svg%3E");--rule:#D2AE6C;--mat:#2A1720}
+:root[data-who=alei][data-theme=dark] body{background:var(--ground) linear-gradient(rgba(14,4,10,.42),rgba(14,4,10,.42)),url(rooms/bg_alei-dark.webp) center/cover;background:linear-gradient(rgba(14,4,10,.42),rgba(14,4,10,.42)),url(rooms/bg_alei-dark.webp) center/cover fixed var(--ground)}
+:root[data-who=aran][data-theme=light]{--ground:#F7ECE8;--stage:#F7ECE8;--panel:rgba(255,250,246,.92);--raised:rgba(255,250,246,.92);--sunk:#F4E4E4;--cell:rgba(255,255,255,.62);--off:#D9C3C4;--ink:#4A3038;--soft:#866A72;--rose:#B8503E;--on-rose:#fff;--fill:#A95068;--on-fill:#fff;--accent-ink:#8F3D55;--next:#F5DDE1;--on-next:#4A3038;--next-soft:#8F3D55;--next-on:#A95068;--sh:rgba(80,45,45,.22);--line:rgba(176,89,110,.20);--title:'MaruBuri',serif;--title-w:700;--body:'MaruBuri Light';--rim:#C3A373;--mat:#FFFCF9}
+:root[data-who=aran][data-theme=light] body{background:var(--ground) linear-gradient(rgba(255,244,240,.30),rgba(255,244,240,.30)),url(rooms/bg_aran-light.webp) center/cover;background:linear-gradient(rgba(255,244,240,.30),rgba(255,244,240,.30)),url(rooms/bg_aran-light.webp) center/cover fixed var(--ground)}
+:root[data-who=aran][data-theme=dark]{--ground:#24182A;--stage:#24182A;--panel:rgba(40,25,40,.88);--raised:rgba(40,25,40,.88);--sunk:#4A3247;--cell:rgba(82,56,78,.50);--off:#6A5366;--ink:#F8ECEE;--soft:#CBB6BF;--rose:#FF9C8A;--on-rose:#3A1722;--fill:#E8A9B2;--on-fill:#3A1722;--accent-ink:#F2C3C9;--next:#553847;--on-next:#F8ECEE;--next-soft:#F2C3C9;--next-on:#E8A9B2;--sh:rgba(0,0,0,.46);--line:rgba(236,190,190,.18);--title:'MaruBuri',serif;--title-w:700;--body:'MaruBuri Light';--rim:#C9A97A;--mat:#3A2538}
+:root[data-who=aran][data-theme=dark] body{background:var(--ground) linear-gradient(rgba(20,8,24,.38),rgba(20,8,24,.38)),url(rooms/bg_aran-dark.webp) center/cover;background:linear-gradient(rgba(20,8,24,.38),rgba(20,8,24,.38)),url(rooms/bg_aran-dark.webp) center/cover fixed var(--ground)}
+:root[data-who=aris][data-theme=light]{--ground:#ECE7D4;--stage:#ECE7D4;--panel:rgba(249,245,232,.96);--raised:rgba(249,245,232,.96);--sunk:#E6E1CB;--cell:rgba(255,253,244,.72);--off:#C5C1A4;--ink:#2F3227;--soft:#6B6D59;--rose:#A9502F;--on-rose:#FBF8EC;--fill:#55663C;--on-fill:#FBF8EC;--accent-ink:#47562F;--next:#E1E3CB;--on-next:#2F3227;--next-soft:#47562F;--next-on:#55663C;--sh:rgba(50,45,20,.26);--line:rgba(96,110,66,.24);--title:'Iropke Batang',serif;--title-w:400;--body:'Iropke Batang';--red:#B5573F;--tab:rgba(226,221,196,.92);--mat:#FFFDF4}
+:root[data-who=aris][data-theme=light] body{background:var(--ground) linear-gradient(rgba(244,240,224,.34),rgba(244,240,224,.34)),url(rooms/bg_aris-light.webp) center/cover;background:linear-gradient(rgba(244,240,224,.34),rgba(244,240,224,.34)),url(rooms/bg_aris-light.webp) center/cover fixed var(--ground)}
+:root[data-who=aris][data-theme=dark]{--ground:#1B1C16;--stage:#1B1C16;--panel:rgba(30,31,25,.93);--raised:rgba(30,31,25,.93);--sunk:#3A3B2E;--cell:rgba(62,63,48,.55);--off:#5C5C48;--ink:#F0EBDC;--soft:#BBB8A3;--rose:#F08C6C;--on-rose:#231A0B;--fill:#CFB374;--on-fill:#231A0B;--accent-ink:#E2C88D;--next:#45442F;--on-next:#F0EBDC;--next-soft:#E2C88D;--next-on:#CFB374;--sh:rgba(0,0,0,.52);--line:rgba(214,203,160,.18);--title:'Iropke Batang',serif;--title-w:400;--body:'Iropke Batang';--red:#C9735A;--tab:rgba(52,52,40,.92);--mat:#2D2E23}
+:root[data-who=aris][data-theme=dark] body{background:var(--ground) linear-gradient(rgba(10,12,6,.42),rgba(10,12,6,.42)),url(rooms/bg_aris-dark.webp) center/cover;background:linear-gradient(rgba(10,12,6,.42),rgba(10,12,6,.42)),url(rooms/bg_aris-dark.webp) center/cover fixed var(--ground)}
+:root[data-who=alex][data-theme=light]{--ground:#F1E8DA;--stage:#F1E8DA;--panel:rgba(251,243,228,.95);--raised:rgba(251,243,228,.95);--sunk:#EEE2D0;--cell:rgba(255,251,242,.72);--off:#C9BFB0;--ink:#202427;--soft:#666369;--rose:#C2433B;--on-rose:#FFF8EC;--fill:#C2433B;--on-fill:#FFF8EC;--accent-ink:#2B6F6A;--next:#D9E7E0;--on-next:#202427;--next-soft:#2B6F6A;--next-on:#C2433B;--sh:rgba(60,30,20,.28);--line:rgba(32,36,39,.15);--title:'Gugi','Do Hyeon',sans-serif;--title-w:400;--body:'Gmarket Sans';--teal:#2F7A74;--sun:#E5A93C;--neon:#FFEDB8;--neon-soft:rgba(255,230,160,.7);--core:#fff;--mat:#FFFBF2}
+:root[data-who=alex][data-theme=light] body{background:var(--ground) linear-gradient(rgba(248,238,222,.30),rgba(248,238,222,.30)),url(rooms/bg_alex-light.webp) center/cover;background:linear-gradient(rgba(248,238,222,.30),rgba(248,238,222,.30)),url(rooms/bg_alex-light.webp) center/cover fixed var(--ground)}
+:root[data-who=alex][data-theme=dark]{--ground:#140E24;--stage:#140E24;--panel:rgba(24,17,42,.90);--raised:rgba(24,17,42,.90);--sunk:#352A52;--cell:rgba(62,48,94,.50);--off:#55487A;--ink:#F4F0FB;--soft:#BEB7D4;--rose:#FF8C78;--on-rose:#2A0A1D;--fill:#F070B4;--on-fill:#2A0A1D;--accent-ink:#85E2E8;--next:#2F3358;--on-next:#F4F0FB;--next-soft:#85E2E8;--next-on:#F070B4;--sh:rgba(0,0,0,.52);--line:rgba(230,210,255,.16);--title:'Gugi','Do Hyeon',sans-serif;--title-w:400;--body:'Gmarket Sans';--teal:#6FD6DE;--sun:#FFCE63;--neon:#FF4FD0;--neon-soft:rgba(190,90,255,.55);--core:#fff;--mat:#221A3A}
+:root[data-who=alex][data-theme=dark] body{background:var(--ground) linear-gradient(rgba(10,4,24,.40),rgba(10,4,24,.40)),url(rooms/bg_alex-dark.webp) center/cover;background:linear-gradient(rgba(10,4,24,.40),rgba(10,4,24,.40)),url(rooms/bg_alex-dark.webp) center/cover fixed var(--ground)}
+:root[data-who=alex],:root[data-who=aris]{font-synthesis-weight:none}
+:root[data-who=alex] .tasks b{white-space:normal}
+:root[data-who=alex] h1,:root[data-who=alex] .two aside h2,:root[data-who=alex] .money section>h2,:root[data-who=alex] .money .big dd,:root[data-who=alex] .money .ringbox b,:root[data-who=alex] .money .asset b,:root[data-who=alex] .picks h2,:root[data-who=alex] .plist h2,:root[data-who=alex] .chat h2{-webkit-text-stroke:.25px currentColor}
+
+/* layout shared by all four: the menu is a bar of its own at the top left, and every block sits on a panel */
+:root[data-who] .tabs{width:max-content;margin:14px 0 10px 36px;padding:3px 10px;gap:2px;align-items:center}
+:root[data-who] .tabs a{height:40px;padding:0 15px;font-size:15px;position:relative}
+:root[data-who=alei] body{-webkit-text-stroke-width:.25px}
+:root[data-who=aran] body,:root[data-who=aris] body{-webkit-text-stroke-width:.2px}
+:root[data-who=alei] h1,:root[data-who=alei] .two aside h2,:root[data-who=alei] .picks h2,:root[data-who=alei] .plist h2,:root[data-who=alei] .chat h2,:root[data-who=aris] h1,:root[data-who=aris] .two aside h2,:root[data-who=aris] .picks h2,:root[data-who=aris] .plist h2,:root[data-who=aris] .chat h2{-webkit-text-stroke-width:0}
+:root[data-who=aran] h1,:root[data-who=aran] .two aside h2,:root[data-who=aran] .picks h2,:root[data-who=aran] .plist h2,:root[data-who=aran] .chat h2{-webkit-text-stroke-width:.22px}
+:root[data-who] .tabs .mode{margin-left:4px;width:40px;height:40px;min-height:40px}
+:root[data-who] .fail{left:auto;right:36px;top:22px;max-width:420px;min-width:0;background:var(--panel)}
+:root[data-who] h1,:root[data-who] .two aside h2,:root[data-who] .picks h2,:root[data-who] .plist h2,:root[data-who] .chat h2{font-family:var(--title);font-weight:var(--title-w)}
+:root[data-who] .page,:root[data-who] .two>section,:root[data-who] .two>aside,:root[data-who] .room>nav,:root[data-who] .room>aside,:root[data-who] .chat,:root[data-who] .viewer>header{background:var(--panel);box-shadow:0 14px 34px var(--sh)}
+:root[data-who] .page{margin:6px 36px 28px;padding:22px 30px 30px}
+:root[data-who] .two{padding:6px 36px 30px;gap:24px;min-height:0}
+:root[data-who] .two>section{padding:24px 28px 26px;align-self:start}
+:root[data-who] .asks section{max-width:760px}
+:root[data-who] .two>aside{padding:24px 24px}
+:root[data-who] .room{padding:6px 36px 16px;gap:20px}
+:root[data-who] .room>nav{align-self:start;padding:18px 18px}
+:root[data-who] .room>aside{align-self:start;max-height:100%;padding:18px 16px 20px}
+:root[data-who] .chat{border-radius:24px}
+:root[data-who] .picks{background:var(--sunk)}
+:root[data-who] textarea,:root[data-who] input,:root[data-who] .room select{background:var(--sunk)}
+:root[data-who] .viewer>header{padding:8px 14px;margin-bottom:8px;border-radius:30px}
+:root[data-who] .cv-wait{inset:auto;left:50%;top:40%;transform:translate(-50%,-50%);width:max-content;max-width:90%;padding:18px 26px;border-radius:18px;background:var(--panel);box-shadow:0 14px 34px var(--sh)}
+:root[data-who] .cv-back,:root[data-who] .cv-fav{background:var(--sunk)}
+:root[data-who] .stack button:hover{background:var(--cell)}
+:root[data-who] .plist article{background:var(--cell);box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-who] .dock .mbar{background:var(--panel);box-shadow:0 8px 18px var(--sh)}
+:root[data-who] .dock.open .mbar{background:var(--sunk);box-shadow:none}
+:root[data-who] .wall .cover a{aspect-ratio:auto;background:var(--mat)}
+:root[data-who] .wall .cover img{aspect-ratio:9/16;height:auto}
+
+/* 알레이: 벨벳과 체스 */
+:root[data-who=alei] .tabs,:root[data-who=alei] .page,:root[data-who=alei] .two>section,:root[data-who=alei] .two>aside,:root[data-who=alei] .room>nav,:root[data-who=alei] .room>aside,:root[data-who=alei] .chat,:root[data-who=alei] .viewer>header,:root[data-who=alei] .dock.open{background:none;box-shadow:none;border:18px solid transparent;border-image:var(--frame) 22 fill / 18px stretch;border-radius:0}
+:root[data-who=alei] .tabs{margin:10px 0 8px 36px;padding:0 6px;border-width:12px;border-image-width:12px;filter:drop-shadow(0 8px 14px var(--sh))}
+:root[data-who=alei] .viewer>header{border-width:12px;border-image-width:12px;padding:0 6px}
+:root[data-who=alei] .page{padding:8px 18px 16px}
+:root[data-who=alei] .two>section{padding:8px 14px 10px}
+:root[data-who=alei] .two>aside{padding:8px 10px}
+:root[data-who=alei] .room>nav{padding:4px 2px}
+:root[data-who=alei] .room>aside{padding:2px 0 4px}
+:root[data-who=alei] .chat{padding:0 14px 30px}
+:root[data-who=alei] .tabs a[aria-current]{color:var(--accent-ink)}
+:root[data-who=alei] .tabs a[aria-current]::after{content:"◆";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:7px;color:var(--rule)}
+:root[data-who=alei] .head{padding-bottom:12px;background:var(--flourish) bottom/100% 12px no-repeat}
+:root[data-who=alei] .plist article,:root[data-who=alei] .picks{border-radius:2px;box-shadow:inset 0 0 0 1px var(--rule),inset 0 0 0 4px var(--panel),inset 0 0 0 5px var(--rule)}
+:root[data-who=alei] .grid button,:root[data-who=alei] .memo textarea,:root[data-who=alei] .room select{border-radius:4px;box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-who=alei] .wall .cover a{border-radius:2px;padding:7px;box-shadow:0 0 0 1px var(--rule),inset 0 0 0 3px var(--mat),0 8px 16px var(--sh)}
+:root[data-who=alei] .wall .cover img{box-shadow:none}
+
+/* 아란: 장미 정원 티룸 */
+:root[data-who=aran] .tabs,:root[data-who=aran] .page,:root[data-who=aran] .two>section,:root[data-who=aran] .two>aside,:root[data-who=aran] .room>nav,:root[data-who=aran] .room>aside,:root[data-who=aran] .chat,:root[data-who=aran] .viewer>header,:root[data-who=aran] .dock.open{background:var(--panel);border:1px solid var(--rim);border-radius:30px;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px color-mix(in srgb,var(--rim) 45%,transparent),0 14px 34px var(--sh);backdrop-filter:blur(10px)}
+:root[data-who=aran] .tabs{border-radius:40px;box-shadow:0 8px 18px var(--sh);padding:3px 12px}
+:root[data-who=aran] .two>aside{border-radius:150px 150px 26px 26px/64px 64px 26px 26px;padding-top:34px;text-align:left}
+:root[data-who=aran] .two>aside h2{text-align:center}
+:root[data-who=aran] .tabs a[aria-current]::after{content:"";position:absolute;left:50%;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--fill)}
+:root[data-who=aran] .plist article,:root[data-who=aran] .picks{border:1px solid var(--rim);box-shadow:none}
+:root[data-who=aran] .grid button,:root[data-who=aran] .memo textarea,:root[data-who=aran] .room select{border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-who=aran] .wall .cover a{border:1px solid var(--rim);border-radius:999px 999px 14px 14px/44px 44px 14px 14px;padding:30px 8px 8px}
+:root[data-who=aran] .wall .cover img{border-radius:4px}
+:root[data-who=aran] .wall .heart{top:34px;right:12px}
+
+/* 아리스: 기록가의 창가 */
+:root[data-who=aris] .page,:root[data-who=aris] .two>section,:root[data-who=aris] .two>aside,:root[data-who=aris] .room>nav,:root[data-who=aris] .room>aside,:root[data-who=aris] .chat,:root[data-who=aris] .viewer>header,:root[data-who=aris] .dock.open{border-radius:4px}
+:root[data-who=aris] .tabs{background:none;box-shadow:none;padding:0;gap:4px;align-items:flex-end}
+:root[data-who=aris] .tabs a,:root[data-who=aris] .tabs .mode{background:var(--tab);border-radius:10px 10px 3px 3px;box-shadow:0 6px 14px var(--sh)}
+:root[data-who=aris] .tabs a[aria-current]{background:var(--panel);height:46px;border-bottom:3px solid var(--red)}
+:root[data-who=aris] .head{padding-bottom:9px;border-bottom:3px double var(--red)}
+:root[data-who=aris] .two aside .tasks li,:root[data-who=aris] .done li,:root[data-who=aris] .stack button{border-bottom:1px solid var(--line);border-radius:0}
+:root[data-who=aris] .next{border-radius:2px}
+:root[data-who=aris] .plist article,:root[data-who=aris] .picks,:root[data-who=aris] .grid button,:root[data-who=aris] .memo textarea,:root[data-who=aris] .room select,:root[data-who=aris] .chips button{border-radius:3px}
+:root[data-who=aris] .wall .cover a{border-radius:3px;padding:6px 6px 14px;box-shadow:0 8px 18px var(--sh)}
+:root[data-who=aris] .wall .cover:nth-child(odd) a{transform:rotate(-1.4deg)}
+:root[data-who=aris] .wall .cover:nth-child(even) a{transform:rotate(1.1deg)}
+:root[data-who=aris] .wall .cover a:hover{transform:translateY(-4px) rotate(0)}
+
+/* 알렉스: 레코드 다락방 */
+:root[data-who=alex] .page,:root[data-who=alex] .two>section,:root[data-who=alex] .two>aside,:root[data-who=alex] .room>nav,:root[data-who=alex] .room>aside,:root[data-who=alex] .chat,:root[data-who=alex] .viewer>header,:root[data-who=alex] .dock.open,:root[data-who=alex] .tabs{border-radius:16px;backdrop-filter:blur(10px)}
+:root[data-who=alex] .tabs{background:var(--panel);box-shadow:0 10px 24px var(--sh);padding:5px 8px}
+:root[data-who=alex] .tabs a,:root[data-who=alex] .tabs .mode{border-radius:10px}
+:root[data-who=alex] .tabs a[aria-current]{background:var(--ink);color:var(--ground)}
+:root[data-who=alex] .page,:root[data-who=alex] .two>section,:root[data-who=alex] .two>aside{position:relative;padding-top:34px}
+:root[data-who=alex] .page::before,:root[data-who=alex] .two>section::before,:root[data-who=alex] .two>aside::before{content:"";position:absolute;left:30px;right:30px;top:13px;height:4px;border-radius:2px;background:var(--core);box-shadow:0 0 6px 2px var(--neon),0 0 18px 5px var(--neon-soft)}
+:root[data-who=alex] .head{padding-bottom:8px;border-bottom:2px solid var(--ink)}
+:root[data-who=alex] .plist article,:root[data-who=alex] .picks,:root[data-who=alex] .grid button,:root[data-who=alex] .memo textarea,:root[data-who=alex] .room select{border-radius:10px}
+:root[data-who=alex] .plist article:nth-child(3n+1){border-bottom:5px solid var(--fill)}
+:root[data-who=alex] .plist article:nth-child(3n+2){border-bottom:5px solid var(--sun)}
+:root[data-who=alex] .plist article:nth-child(3n){border-bottom:5px solid var(--teal)}
+:root[data-who=alex] .wall .cover a{border-radius:9px;border:2px solid var(--tube);padding:3px;box-shadow:0 0 6px 2px var(--glow),0 0 16px 5px color-mix(in srgb,var(--glow) 45%,transparent),inset 0 0 7px 1px color-mix(in srgb,var(--glow) 75%,transparent)}
+:root[data-who=alex][data-theme=light] .wall .cover a{--tube:#fff;--glow:#FFC2EA}
+:root[data-who=alex][data-theme=light] .wall .cover:nth-child(3n+2) a{--glow:#FFE7A3}
+:root[data-who=alex][data-theme=light] .wall .cover:nth-child(3n) a{--glow:#B5EFE6}
+:root[data-who=alex][data-theme=dark] .wall .cover:nth-child(3n+1) a{--tube:#FFD3F0;--glow:#FF4FD0}
+:root[data-who=alex][data-theme=dark] .wall .cover:nth-child(3n+2) a{--tube:#FFF2C4;--glow:#FFB92E}
+:root[data-who=alex][data-theme=dark] .wall .cover:nth-child(3n) a{--tube:#D2FBFF;--glow:#2FD6EC}
+
+/* narrow windows: less padding so names and the little buttons keep their room */
+@media(max-width:1100px){:root[data-who] .tabs,:root[data-who] .page,:root[data-who] .two,:root[data-who] .room{margin-left:0;margin-right:0}
+:root[data-who] .tabs{margin-left:18px}:root[data-who] .page{margin-inline:18px;padding-inline:18px}:root[data-who] .two,:root[data-who] .room{padding-inline:18px;gap:14px}
+:root[data-who][data-who] .two>aside{padding-inline:12px}:root[data-who][data-who] .two>section{padding-inline:14px}:root[data-who][data-who] .room>nav,:root[data-who][data-who] .room>aside{padding-inline:4px}}
+
+/* phone: one column, and the same menu along the bottom as the home screen has */
+@media(max-width:760px){
+/* the room left at both sides of every phone screen (the home screen reads it too, room.css) */
+:root{--side:clamp(14px,4.4vw,18px)}
+:root[data-who] .tabs{right:var(--side)!important}
+:root[data-who] main>.dock{margin-inline:var(--side)}
+:root[data-who] .tabs{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) auto;width:56px;height:56px;margin:0;padding:0;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:2px;background:var(--panel);border-radius:18px;box-shadow:0 8px 18px var(--sh);z-index:6}
+:root[data-who] .tabs>:not(.burger){display:none}
+:root[data-who] .tabs.open{width:172px;height:auto;padding:8px 8px 0;background:var(--mat)}
+:root[data-who] .tabs.open>a,:root[data-who] .tabs.open>.mode{display:flex}
+:root[data-who] .tabs a{flex:none;min-width:0;height:44px;padding:0 14px;font-size:15px;flex-direction:row;justify-content:flex-start;gap:4px;white-space:nowrap}
+:root[data-who] .tabs a svg{display:none}
+:root[data-who] .tabs i{position:static;min-width:0;height:auto;line-height:1;background:none;color:var(--rose);padding:0;font-size:11px;align-self:flex-start;margin-top:10px}
+:root[data-who] .tabs i.pip{position:absolute;top:11px;right:12px;width:8px;height:8px;margin:0;border-radius:50%;background:var(--rose)}
+:root[data-who] .tabs.open i.pip{display:none}
+:root[data-who] .tabs .mode{flex:none;width:auto;height:44px;min-height:44px;margin:0;padding:0 14px;flex-direction:row;align-items:center;align-self:stretch;justify-content:flex-start;border-radius:10px}
+:root[data-who] .tabs .mode svg{width:20px;height:20px}
+:root[data-who] .tabs .burger{position:relative;display:grid;place-items:center;flex:none;width:100%;height:56px;color:var(--ink)}
+:root[data-who] .tabs.open .burger{height:48px;justify-items:end;padding-right:9px}
+:root[data-who] .tabs .burger svg{display:block;width:22px;height:22px}
+:root[data-who] .tabs .burger path.open,:root[data-who] .tabs.open .burger path.shut{display:none}
+:root[data-who] .tabs.open .burger path.open{display:inline}
+/* the song bar sits beside the menu button, and the page ends above them */
+:root[data-who] main{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
+:root[data-who] main:not(.has-dock){padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+:root[data-who] main>.dock:not(.open){margin-right:calc(var(--side) + 68px);box-shadow:none;background:none;bottom:0}
+:root[data-who] main>.dock.open{margin-bottom:68px}
+/* the folded bar floats over the page: a solid ground, so the words behind it do not show through */
+:root[data-who] main>.dock:not(.open) .mbar{background:var(--mat);box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-who] .fail{left:auto;right:auto;margin:8px var(--side) 0;padding:6px 12px;border-radius:14px;max-width:none}
+:root[data-who][data-who] .page{margin:10px var(--side);padding:18px var(--side)}
+:root[data-who][data-who] .two{margin:0;padding:10px var(--side);gap:0}
+:root[data-who][data-who] .two>section{padding:18px var(--side)}
+:root[data-who][data-who] .two>aside{margin:12px 0 0;padding:18px var(--side)}
+:root[data-who][data-who] .room{margin:0;padding:10px var(--side)}
+:root[data-who][data-who] .room>nav{padding:14px var(--side) 8px}
+:root[data-who][data-who] .room>aside{margin-top:10px;max-height:none;padding:14px var(--side)}
+:root[data-who][data-who] .chat{margin-top:10px}
+/* titles and the lines that go with them start a little further in; the meeting's jump buttons sit in the middle */
+:root[data-who][data-who] main .head,:root[data-who][data-who] .room>nav>h1,:root[data-who][data-who] .room>nav>p,:root[data-who][data-who] .two>aside>h2,:root[data-who][data-who] .money section>h2{padding-inline:8px}
+:root[data-who][data-who] .asks>section>:is(.from,h1,.lead,dl,.more){padding-left:8px}
+:root[data-who][data-who] .asks>section>:is(.memo,.answer){padding-inline:8px}
+:root[data-who][data-who] .room>nav{justify-content:center}
+:root[data-who][data-who] .room>nav>button{margin:0 2px;padding:0 16px;text-align:center}
+:root[data-who] .money .hero dl>div{grid-column:span 3}
+}
+
+@media(max-width:760px){
+:root[data-who=alei][data-who] .tabs{margin:0;padding:0;border-width:10px;border-image-width:10px;background:none;filter:drop-shadow(0 8px 14px var(--sh));width:60px;height:60px}
+:root[data-who=alei][data-who] .tabs .burger{height:40px}
+:root[data-who=alei][data-who] .tabs a[aria-current]::after{left:6px;bottom:auto;top:50%;transform:translateY(-50%)}
+:root[data-who=alei][data-who] .tabs.open{width:176px;height:auto;padding:0}
+:root[data-who=alei][data-who] .page,:root[data-who=alei][data-who] .two>section,:root[data-who=alei][data-who] .two>aside{margin-inline:0;padding:2px 2px 6px}
+:root[data-who=alei][data-who] .page{margin:8px var(--side)}
+:root[data-who=alei][data-who] .two>aside{margin-top:12px}
+:root[data-who=alei][data-who] .room>nav,:root[data-who=alei][data-who] .room>aside{padding:0}
+:root[data-who=alei][data-who] .chat{padding:0 6px 24px}
+:root[data-who=aran][data-who] .tabs{border-radius:28px;box-shadow:0 8px 18px var(--sh);padding:0}
+:root[data-who=aran][data-who] .tabs.open{padding:8px 8px 0}
+:root[data-who=aran][data-who] .tabs a[aria-current]::after{left:8px;bottom:auto;top:50%;margin-top:-2.5px}
+:root[data-who=aran][data-who] .two>aside{border-radius:90px 90px 22px 22px/48px 48px 22px 22px;padding-top:30px}
+:root[data-who=aris][data-who] .tabs{background:var(--panel);box-shadow:0 8px 18px var(--sh);border-radius:6px;align-items:stretch}
+:root[data-who=aris][data-who] .tabs a,:root[data-who=aris][data-who] .tabs .mode{background:transparent;box-shadow:none;border-radius:4px;height:44px}
+:root[data-who=aris][data-who] .tabs a[aria-current]{background:var(--sunk);height:44px;border-bottom:0;box-shadow:inset 3px 0 0 var(--fill)}
+:root[data-who=alex][data-who] .page,:root[data-who=alex][data-who] .two>section,:root[data-who=alex][data-who] .two>aside{padding-top:32px}
+/* amounts shrink with their box, so a million and more stays inside */
+:root[data-who][data-who] .money .hero dl>div{container-type:inline-size;min-width:0}
+:root[data-who][data-who] .money .big dd{font-size:min(22px,12.5cqi);letter-spacing:-.02em}
+:root[data-who][data-who] .money .hero dl>div:not(.big) dd{font-size:min(17px,12.5cqi)}
+:root[data-who][data-who] .money .big.over dd{font-size:min(20px,10.8cqi)}
+:root[data-who][data-who] .money .hero dl>div.big{padding:10px 12px}
+}

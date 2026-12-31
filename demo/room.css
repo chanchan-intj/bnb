@@ -1,0 +1,573 @@
+/* The four rooms of the PC home. This file only reaches inside the room's shadow tree (see room.js). */
+*{box-sizing:border-box;margin:0;padding:0}
+:host{display:block}
+.view{position:absolute;inset:0;overflow:hidden;visibility:hidden}.view.ready{visibility:visible}
+.stage{position:absolute;left:0;top:0;width:1360px;height:850px;transform-origin:0 0}
+.rm{position:absolute;inset:0;overflow:clip;isolation:isolate;color:var(--ink);font:var(--bw,400) 16px/normal var(--bf,'IBM Plex Sans KR'),sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.scenes{position:absolute;inset:0;z-index:0}
+.scene{position:absolute;inset:0;overflow:clip;isolation:isolate;opacity:0;transition:opacity .85s ease}
+.scene.show{opacity:1}
+.frame{position:absolute;left:0;top:0;width:1360px;height:850px;transform-origin:0 0;transform:translate(var(--fx,0px),var(--fy,0px)) scale(var(--k,1))}
+.world{position:absolute;left:0;top:0;width:1376px;height:768px;transform-origin:0 0}
+.world>img,.world>canvas{position:absolute;left:0;top:0;width:1376px;height:768px}
+.mul{mix-blend-mode:multiply}.scrn{mix-blend-mode:screen}
+.back{position:absolute;left:0;top:0;width:1360px;height:850px;pointer-events:none}
+.who{position:absolute;z-index:1}
+.who>.in{position:absolute;inset:0;transform-origin:50% 100%;animation:breathe 7s ease-in-out infinite}
+.who img{position:absolute;inset:0;width:100%;height:100%}
+@keyframes breathe{50%{transform:scale(1.014)}}
+.p{position:absolute;z-index:3}
+button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:focus,input:focus-visible{outline:0}
+.answer:focus{filter:brightness(1.04)}
+input{border:0;background:none;outline:0;color:var(--ink);font:inherit}
+input::placeholder{color:var(--sub);opacity:.85}
+[hidden]{display:none!important}
+ul{list-style:none}
+
+/* ---------- shared skeleton ---------- */
+nav{left:40px;top:16px;height:46px;display:flex;align-items:center;gap:4px;padding:0 10px;font-size:14px;color:var(--sub);z-index:4}
+nav .item{height:32px;padding:0 13px;display:flex;align-items:center;gap:2px;white-space:nowrap}
+nav .item.on{color:var(--ink);font-weight:700}
+nav sup{color:var(--badge);font-weight:700;font-size:11px}
+nav .mode{width:34px;height:32px;display:grid;place-items:center}
+.tasks{left:40px;top:80px;width:448px}
+.tasks header{display:flex;justify-content:space-between;align-items:baseline}
+h1{font-family:var(--hf);font-weight:var(--hw);font-size:29px;line-height:36px}
+h1 small{font:inherit;font-size:.72em;color:var(--sub)}
+li{display:flex;align-items:center}
+.tasks li{height:45px;font-size:14px}
+.tasks li time{width:52px;color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+.tasks li b{font-weight:600}
+.tasks li em{font-style:normal;font-size:11px;margin-left:9px;color:var(--accent-ink)}
+.no{display:none;font-style:normal}
+.sw{margin-left:auto;flex:none;width:36px;height:20px;border-radius:10px;background:var(--accent);position:relative;transition:background .32s ease}
+.sw::after{content:"";position:absolute;top:3px;left:19px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .32s ease}
+.sw[aria-pressed=false]{background:var(--line)}.sw[aria-pressed=false]::after{left:3px}
+.tasks li:has(.sw[aria-pressed=false]) b{color:var(--sub)}
+.cards{left:40px;top:388px;width:448px}
+.bar{display:flex;align-items:center;gap:6px;height:36px;font-size:12.5px}
+.bar h2{font-size:14.5px;font-family:var(--hf);font-weight:var(--hw);margin-right:6px;white-space:nowrap}
+.tabs{display:flex;gap:2px}
+.tabs button{height:28px;padding:0 9px;color:var(--sub);white-space:nowrap}
+.tabs button.on{color:var(--ink);font-weight:700}
+.find{margin-left:auto;display:flex;align-items:center;gap:6px;height:30px;width:126px;padding:0 9px;color:var(--sub);transition:width .32s ease}
+.find:focus-within{width:176px}
+.cards.searching .find{width:176px}
+.cards.searching h2{display:none}
+.find input{flex:1;min-width:0;font-size:12.5px}
+.find .clear{font-size:16px;line-height:1;color:var(--sub)}
+.covers{display:flex;gap:12px;margin-top:12px;height:184px}
+.cover{position:relative;width:104px;height:184px;background:var(--mat);padding:5px 5px 0;box-shadow:0 8px 18px var(--sh);transition:transform .36s ease}
+.cover:hover{transform:translateY(-4px)}
+.cover img{display:block;width:94px;height:150px;object-fit:cover}
+.cover figcaption{font-size:11px;line-height:28px;text-align:center;color:var(--cap)}
+.dot{position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--badge)}
+.fav{position:absolute;right:9px;top:9px;width:25px;height:25px;border-radius:50%;background:rgba(255,255,255,.92);color:#3a3238;display:grid;place-items:center}
+.fav[aria-pressed=true] svg{fill:#c4415a;stroke:#c4415a}
+.result{margin-top:12px;height:184px;padding:6px;background:var(--panel);box-shadow:0 8px 18px var(--sh);overflow:hidden}
+.result li{gap:11px;height:56px;padding:0 8px;cursor:pointer}
+.result li+li{border-top:1px solid var(--line)}
+.result li:hover{background:var(--hi)}
+.result img{width:30px;height:44px;object-fit:cover;flex:none}
+.result b{display:block;font-size:13.5px;font-weight:600}
+.result small{font-size:11px;color:var(--sub)}
+.result mark{background:var(--mark);color:inherit;border-radius:2px}
+.result p{font-size:13px;color:var(--sub);text-align:center;line-height:150px}
+.music{left:40px;top:628px;width:330px;height:50px;display:flex;align-items:center;gap:12px;padding:0 8px 0 10px;font-size:13.5px}
+.song{display:flex;flex-direction:column;line-height:17px;margin-right:auto}
+.song small{font-size:11px;color:var(--sub)}
+.disc{width:32px;height:32px;border-radius:50%;flex:none}
+.eq{display:flex;gap:3px;align-items:flex-end;height:16px}
+.eq i{width:3px;height:16px;background:var(--accent);transform-origin:bottom;transform:scaleY(.25)}
+.playing .eq i{animation:eq .85s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.play{width:34px;height:34px;flex:none;background:var(--accent);color:var(--onacc);display:grid;place-items:center}
+.play svg+svg{display:none}.playing .play svg{display:none}.playing .play svg+svg{display:block}
+.cast{right:22px;top:14px;display:flex;gap:8px;align-items:center;padding:6px 8px;z-index:6}
+.face{width:46px;height:46px;transition:transform .3s ease}
+.face:hover{transform:translateY(-3px)}
+.face img{display:block;width:100%;height:100%;object-fit:cover}
+.sex{display:flex;padding:3px;font-size:12px}
+.sex button{width:29px;height:26px;color:var(--sub)}
+.sex button.on{background:var(--accent);color:var(--onacc);font-weight:700}
+.talk{left:40px;bottom:12px;width:1280px;height:140px;display:grid;grid-template-columns:112px 1fr;z-index:6;box-shadow:0 14px 34px var(--sh)}
+.speaker{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.speaker strong{font-family:var(--hf);font-weight:var(--hw);font-size:17px;color:var(--accent-ink)}
+.mark{display:grid;place-items:center;width:52px;height:52px}
+.mark svg{width:28px;height:28px}
+.words{display:flex;flex-direction:column;justify-content:center;gap:13px;padding:0 24px 0 6px;min-width:0}
+.q{font-size:18.5px;line-height:27px;font-family:var(--qf)}
+.ask,.done,.snooze{display:flex;align-items:center;gap:10px;height:40px}
+.answer{flex:1;height:40px;padding:0 16px;font-size:13.5px}
+.go,.later,.edit,.back-q{height:40px;padding:0 24px;font-weight:600;font-size:13.5px;white-space:nowrap}
+.go{background:var(--accent);color:var(--onacc);min-width:132px}
+.done q{flex:1;font-size:14.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ================= 알레이: 겨울 궁전. gilt notched frames, cameos, a crest, ruby switches ================= */
+.r-alei{--hf:'Cafe24 ClassicType','Bookk Myungjo Light',serif;--hw:400;--bf:'Bookk Myungjo Light','Noto Serif KR',serif;--bw:400;--qf:var(--bf)}
+.r-alei.light{--ink:#2A1C24;--sub:#75616A;--panel:#FBF6EC;--line:rgba(150,116,60,.30);--accent:#64202F;--onacc:#FCF1DC;--rule:#A98746;--hi:rgba(100,32,47,.08);--mat:#FFFBF3;--cap:#5c4750;--badge:#A8382F;--sh:rgba(40,14,20,.34);--mark:rgba(184,148,80,.40);--accent-ink:#64202F;--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M13 1H51V5C51 9.500 54.500 13 59 13H63V51H59C54.500 51 51 54.500 51 59V63H13V59C13 54.500 9.500 51 5 51H1V13H5C9.500 13 13 9.500 13 5Z' fill='%23FBF6EC' fill-opacity='.95' stroke='%23A98746' stroke-width='1.500'/%3E%3Cpath d='M17 5H47C47.500 11.500 52.500 16.500 59 17V47C52.500 47.500 47.500 52.500 47 59H17C16.500 52.500 11.500 47.500 5 47V17C11.500 16.500 16.500 11.500 17 5Z' fill='none' stroke='%23A98746' stroke-width='.800' stroke-opacity='.700'/%3E%3C/svg%3E");--matframe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M13 1H51V5C51 9.500 54.500 13 59 13H63V51H59C54.500 51 51 54.500 51 59V63H13V59C13 54.500 9.500 51 5 51H1V13H5C9.500 13 13 9.500 13 5Z' fill='%23FFFBF3' fill-opacity='1' stroke='%23A98746' stroke-width='1.500'/%3E%3Cpath d='M17 5H47C47.500 11.500 52.500 16.500 59 17V47C52.500 47.500 47.500 52.500 47 59H17C16.500 52.500 11.500 47.500 5 47V17C11.500 16.500 16.500 11.500 17 5Z' fill='none' stroke='%23A98746' stroke-width='.800' stroke-opacity='.700'/%3E%3C/svg%3E");--crest:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='30' viewBox='0 0 220 30'%3E%3Cpath d='M2 23H22C44 23 50 18 60 12.500C72 5 90 2 110 2C130 2 148 5 160 12.500C170 18 176 23 198 23H218V25H2Z' fill='%23FBF6EC' fill-opacity='.95'/%3E%3Cpath d='M2 23H22C44 23 50 18 60 12.500C72 5 90 2 110 2C130 2 148 5 160 12.500C170 18 176 23 198 23H218' fill='none' stroke='%23A98746' stroke-width='1.450'/%3E%3Cpath d='M40 26.600C62 26 68 8.500 110 8.500C152 8.500 158 26 180 26.600' fill='none' stroke='%23A98746' stroke-width='.800' stroke-opacity='.700'/%3E%3Cpath d='M110 13l5.500 5.500-5.500 5.500-5.500-5.500z' fill='none' stroke='%23A98746' stroke-width='1.100'/%3E%3Cpath d='M110 16l2.500 2.500-2.500 2.500-2.500-2.500z' fill='%23A98746'/%3E%3C/svg%3E");--flourish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='12' viewBox='0 0 380 12' preserveAspectRatio='none'%3E%3Cg stroke='%23A98746' stroke-width='1' fill='none'%3E%3Cpath d='M0 6H168M212 6H380'/%3E%3Cpath d='M168 6c6-6 12-4 12 0s-6 5-7 1M212 6c-6-6-12-4-12 0s6 5 7 1'/%3E%3C/g%3E%3Cpath d='M190 1l5 5-5 5-5-5z' fill='%23A98746'/%3E%3C/svg%3E")}
+.r-alei.dark{--ink:#F5EBDD;--sub:#C3AEA6;--panel:#1F0F17;--line:rgba(216,181,116,.28);--accent:#D8B574;--onacc:#2A1208;--rule:#D2AE6C;--hi:rgba(216,181,116,.13);--mat:#2A1720;--cap:#EBD9C8;--badge:#F08C6C;--sh:rgba(0,0,0,.55);--mark:rgba(216,181,116,.36);--accent-ink:#EBCB90;--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M13 1H51V5C51 9.500 54.500 13 59 13H63V51H59C54.500 51 51 54.500 51 59V63H13V59C13 54.500 9.500 51 5 51H1V13H5C9.500 13 13 9.500 13 5Z' fill='%231F0F17' fill-opacity='.93' stroke='%23D2AE6C' stroke-width='1.500'/%3E%3Cpath d='M17 5H47C47.500 11.500 52.500 16.500 59 17V47C52.500 47.500 47.500 52.500 47 59H17C16.500 52.500 11.500 47.500 5 47V17C11.500 16.500 16.500 11.500 17 5Z' fill='none' stroke='%23D2AE6C' stroke-width='.800' stroke-opacity='.700'/%3E%3C/svg%3E");--matframe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M13 1H51V5C51 9.500 54.500 13 59 13H63V51H59C54.500 51 51 54.500 51 59V63H13V59C13 54.500 9.500 51 5 51H1V13H5C9.500 13 13 9.500 13 5Z' fill='%232A1720' fill-opacity='1' stroke='%23D2AE6C' stroke-width='1.500'/%3E%3Cpath d='M17 5H47C47.500 11.500 52.500 16.500 59 17V47C52.500 47.500 47.500 52.500 47 59H17C16.500 52.500 11.500 47.500 5 47V17C11.500 16.500 16.500 11.500 17 5Z' fill='none' stroke='%23D2AE6C' stroke-width='.800' stroke-opacity='.700'/%3E%3C/svg%3E");--crest:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='30' viewBox='0 0 220 30'%3E%3Cpath d='M2 23H22C44 23 50 18 60 12.500C72 5 90 2 110 2C130 2 148 5 160 12.500C170 18 176 23 198 23H218V25H2Z' fill='%231F0F17' fill-opacity='.93'/%3E%3Cpath d='M2 23H22C44 23 50 18 60 12.500C72 5 90 2 110 2C130 2 148 5 160 12.500C170 18 176 23 198 23H218' fill='none' stroke='%23D2AE6C' stroke-width='1.450'/%3E%3Cpath d='M40 26.600C62 26 68 8.500 110 8.500C152 8.500 158 26 180 26.600' fill='none' stroke='%23D2AE6C' stroke-width='.800' stroke-opacity='.700'/%3E%3Cpath d='M110 13l5.500 5.500-5.500 5.500-5.500-5.500z' fill='none' stroke='%23D2AE6C' stroke-width='1.100'/%3E%3Cpath d='M110 16l2.500 2.500-2.500 2.500-2.500-2.500z' fill='%23D2AE6C'/%3E%3C/svg%3E");--flourish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='12' viewBox='0 0 380 12' preserveAspectRatio='none'%3E%3Cg stroke='%23D2AE6C' stroke-width='1' fill='none'%3E%3Cpath d='M0 6H168M212 6H380'/%3E%3Cpath d='M168 6c6-6 12-4 12 0s-6 5-7 1M212 6c-6-6-12-4-12 0s6 5 7 1'/%3E%3C/g%3E%3Cpath d='M190 1l5 5-5 5-5-5z' fill='%23D2AE6C'/%3E%3C/svg%3E")}
+.r-alei nav::before,.r-alei .tasks::before,.r-alei .bar::before,.r-alei .music::before,.r-alei .cast::before,.r-alei .talk::before,.r-alei .result::before{content:"";position:absolute;inset:0;z-index:-1;border:20px solid transparent;border-image:var(--frame) 22 fill / 20px stretch;filter:drop-shadow(0 8px 14px var(--sh));pointer-events:none}
+.r-alei nav{padding:0 18px;height:48px}
+.r-alei nav::before,.r-alei .bar::before,.r-alei .music::before{border-width:16px;border-image-width:16px}
+.r-alei nav .item{position:relative;letter-spacing:.03em;font-family:var(--bf)}
+.r-alei nav .item.on{color:var(--accent-ink)}
+.r-alei nav .item.on::after{content:"◆";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);font-size:7px;color:var(--rule)}
+.r-alei .tasks{top:90px;padding:20px 30px 18px}
+.r-alei .tasks::after,.r-alei .talk::after{content:"";position:absolute;left:50%;top:-22px;width:220px;height:30px;margin-left:-110px;background:var(--crest) center/220px 30px no-repeat;pointer-events:none}
+.r-alei .tasks header{flex-direction:column;align-items:center;gap:0;padding-bottom:13px;background:var(--flourish) bottom/100% 12px no-repeat}
+.r-alei .tasks h1{font-size:27px;line-height:34px}
+.r-alei .tasks li{height:42px;padding:0 6px 0 12px;border-radius:21px}
+.r-alei .tasks li+li{background-image:linear-gradient(90deg,transparent,var(--line) 20% 80%,transparent);background-size:100% 1px;background-repeat:no-repeat}
+.r-alei .tasks li.next{background:var(--hi);box-shadow:inset 0 0 0 1px var(--line)}
+.r-alei .tasks li time{font-family:var(--bf);font-size:14px}
+.r-alei .sw{width:38px;height:20px;border-radius:10px;background:transparent;box-shadow:0 0 0 1px var(--rule),inset 0 0 0 2px var(--hi)}
+.r-alei .sw::after{width:14px;height:14px;top:3px;left:21px;background:radial-gradient(circle at 34% 30%,#8C6670,#57333E 72%);box-shadow:0 0 0 1.5px var(--rule)}
+.r-alei .sw[aria-pressed=false]{background:transparent}.r-alei .sw[aria-pressed=false]::after{left:3px;background:var(--sub)}
+.r-alei .cards{top:392px}
+.r-alei .bar{position:relative;isolation:isolate;padding:0 20px;height:40px}
+.r-alei .tabs button{border-radius:14px;font-family:var(--bf)}
+.r-alei .tabs button.on{box-shadow:inset 0 0 0 1px var(--rule);color:var(--accent-ink)}
+.r-alei .find{border-radius:15px;box-shadow:inset 0 0 0 1px var(--line);height:28px}
+.r-alei .covers{margin-top:10px;height:188px}
+.r-alei .cover{height:188px;background:none;box-shadow:none;padding:9px 6px 0;isolation:isolate}
+.r-alei .cover::before{content:"";position:absolute;inset:0;z-index:-1;border:16px solid transparent;border-image:var(--matframe) 22 fill / 16px stretch;filter:drop-shadow(0 7px 10px var(--sh))}
+.r-alei .cover img{width:92px;height:148px;margin:0 auto;border-radius:2px;box-shadow:0 0 0 1px var(--rule)}
+.r-alei .cover figcaption{font-family:var(--bf);line-height:27px}
+.r-alei .cover .fav{top:14px;right:11px}
+.r-alei .cover .dot{left:1px;top:1px;box-shadow:0 0 0 1.5px var(--mat)}
+.r-alei .result{padding:14px;height:188px;margin-top:10px;box-shadow:none;background:none;isolation:isolate;position:relative}
+.r-alei .music{top:636px;height:52px;padding:0 10px 0 12px}
+.r-alei .disc{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px var(--rule),inset 0 0 0 2px var(--panel),inset 0 0 0 3px var(--rule);background:radial-gradient(circle,var(--accent) 0 22%,transparent 23%)}
+.r-alei .play{border-radius:50%;box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--rule)}
+.r-alei .cast{height:62px;padding:0 14px;gap:11px;top:10px}
+.r-alei .face{width:46px;height:46px;border-radius:50%;padding:2px;box-shadow:0 0 0 1px var(--rule)}
+.r-alei .face img{border-radius:50%}
+.r-alei .face.on{box-shadow:0 0 0 2px var(--rule),0 0 0 4px var(--panel),0 0 0 5px var(--rule)}
+.r-alei .sex{box-shadow:inset 0 0 0 1px var(--rule);border-radius:20px}.r-alei .sex button{border-radius:14px}
+.r-alei .talk{box-shadow:none}
+.r-alei .speaker{padding-left:18px}
+/* Cafe24's heavy letters crowded the outer ring of the mark (the owner, 2026-12-31) */
+.r-alei .speaker strong{margin-top:9px}
+.view.phone .r-alei .speaker strong{margin-top:0}
+.r-alei .mark{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#5E3A45,#38202A 75%);color:#CDB58C;box-shadow:0 0 0 2px var(--rule),0 0 0 5px var(--panel),0 0 0 6px var(--rule)}
+.r-alei .answer{border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);padding:0 18px}
+.r-alei .go,.r-alei .later,.r-alei .edit,.r-alei .back-q{border-radius:20px;font-family:var(--bf);font-weight:700}
+.r-alei .go{box-shadow:inset 0 0 0 1px var(--accent),inset 0 0 0 2.5px var(--rule)}
+.r-alei .later,.r-alei .edit,.r-alei .back-q{box-shadow:inset 0 0 0 1px var(--rule)}
+
+/* ================= 아란: 장미 정원 티룸. arches from the garden gate, porcelain rim, rose and gilt ================= */
+.r-aran{--hf:'MaruBuri',serif;--hw:700;--bf:'MaruBuri Light','MaruBuri',serif;--qf:var(--bf)}
+/* The light body faces read too thin on the owner's phone and PC (2026-12-31): a hair of outline in the text's own colour.
+   The font files stay as their makers ship them. Titles keep their own weight. */
+.r-alei{-webkit-text-stroke-width:.25px}
+.r-aran,.r-aris{-webkit-text-stroke-width:.2px}
+.r-alei h1,.r-alei .bar h2,.r-alei .speaker strong,.r-alei .purse b,.r-alei .past h2,.r-aris h1,.r-aris .bar h2,.r-aris .speaker strong,.r-aris .purse b,.r-aris .past h2{-webkit-text-stroke-width:0}
+.r-aran h1,.r-aran .bar h2,.r-aran .speaker strong,.r-aran .purse b,.r-aran .past h2{-webkit-text-stroke-width:.22px}
+.r-aran.light{--ink:#4A3038;--sub:#866A72;--panel:rgba(255,250,246,.90);--line:rgba(176,89,110,.20);--accent:#A95068;--onacc:#fff;--accent-ink:#8F3D55;--rim:#C3A373;--hi:rgba(201,110,132,.13);--mat:#FFFCF9;--cap:#6a4a53;--badge:#B8503E;--sh:rgba(80,45,45,.22);--mark:rgba(216,128,150,.30)}
+.r-aran.dark{--ink:#F8ECEE;--sub:#CBB6BF;--panel:rgba(40,25,40,.80);--line:rgba(236,190,190,.18);--accent:#E8A9B2;--onacc:#3A1722;--accent-ink:#F2C3C9;--rim:#C9A97A;--hi:rgba(232,169,178,.15);--mat:#3A2538;--cap:#EFDCE2;--badge:#FF9C8A;--sh:rgba(0,0,0,.46);--mark:rgba(232,169,178,.34)}
+.r-aran nav,.r-aran .music,.r-aran .cast,.r-aran .bar,.r-aran .talk,.r-aran .tasks,.r-aran .result{background:var(--panel);backdrop-filter:blur(12px)}
+.r-aran nav,.r-aran .music,.r-aran .cast,.r-aran .bar{border-radius:40px;border:1px solid var(--rim)}
+.r-aran nav .item{position:relative}
+.r-aran nav .item.on::after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
+.r-aran .tasks{top:74px;padding:22px 30px 14px;border-radius:224px 224px 24px 24px/76px 76px 24px 24px;border:1px solid var(--rim)}
+.r-aran .tasks::before{content:"";position:absolute;inset:6px;border:1px solid var(--rim);opacity:.55;pointer-events:none;border-radius:218px 218px 19px 19px/71px 71px 19px 19px}
+.r-aran .tasks header{flex-direction:column;align-items:center;gap:1px;padding-bottom:6px}
+.r-aran .tasks li{height:44px;padding:0 6px 0 12px;border-radius:22px}
+.r-aran .tasks li+li{background-image:linear-gradient(90deg,var(--rim) 33%,transparent 0);background-size:7px 1px;background-repeat:repeat-x}
+.r-aran .tasks li.next{background:var(--hi)}
+.r-aran .sw{box-shadow:0 0 0 1px var(--rim)}
+.r-aran .cards{top:392px}
+.r-aran .bar{padding:0 18px}
+.r-aran .tabs button{border-radius:14px}
+.r-aran .tabs button.on{background:var(--hi)}
+.r-aran .find{border-radius:15px;border:1px solid var(--line);height:28px}
+.r-aran .covers{margin-top:10px;height:188px}
+.r-aran .cover{height:188px;border-radius:52px 52px 12px 12px;padding:29px 5px 0;border:1px solid var(--rim)}
+.r-aran .cover img{height:130px;border-radius:4px;width:92px;object-position:top}
+.r-aran .cover figcaption{line-height:26px}
+.r-aran .cover .fav{top:33px}
+.r-aran .cover .dot{left:8px;top:10px}
+.r-aran .result{border-radius:22px;border:1px solid var(--rim);height:188px;margin-top:10px}
+.r-aran .result img{border-radius:12px 12px 3px 3px}
+.r-aran .result li{border-radius:14px}
+.r-aran .music{top:634px}
+.r-aran .disc{background:radial-gradient(circle,var(--accent) 0 18%,#fff 19% 42%,var(--accent) 43% 46%,#fff 47% 68%,var(--rim) 69%)}
+.r-aran .play{border-radius:50%;box-shadow:0 0 0 1px var(--rim)}
+.r-aran .face,.r-aran .face img{border-radius:50%}
+.r-aran .face{border:1px solid var(--rim);padding:2px}
+.r-aran .face.on{border:2px solid var(--accent);padding:1px}
+.r-aran .sex{border:1px solid var(--rim);border-radius:20px}.r-aran .sex button{border-radius:14px}
+.r-aran .talk{border-radius:34px;border:1px solid var(--rim)}
+.r-aran .talk::before{content:"";position:absolute;inset:6px;border-radius:28px;border:1px solid var(--rim);opacity:.45;pointer-events:none}
+.r-aran .mark{border-radius:50%;border:1px solid var(--rim);color:var(--accent-ink);background:var(--hi)}
+.r-aran .mark svg{width:32px;height:32px}
+.r-aran .answer{border-radius:20px;border:1px solid var(--line);background:var(--hi)}
+.r-aran .go,.r-aran .later,.r-aran .edit,.r-aran .back-q{border-radius:20px}
+.r-aran .later,.r-aran .edit,.r-aran .back-q{border:1px solid var(--rim)}
+.r-aran .go{margin-left:0}
+
+/* ================= 아리스: 기록가의 창가. folder tabs, an index card, a note slip ================= */
+.r-aris{--hf:'Iropke Batang',serif;--hw:400;--bf:'Iropke Batang',serif;--qf:var(--bf);--mono:'Nanum Gothic Coding',monospace;font-synthesis-weight:none}
+.r-aris.light{--ink:#2F3227;--sub:#6B6D59;--panel:rgba(249,245,232,.95);--tab:rgba(226,221,196,.92);--line:rgba(96,110,66,.24);--accent:#55663C;--onacc:#FBF8EC;--accent-ink:#47562F;--red:#B5573F;--hi:rgba(110,124,76,.13);--mat:#FFFDF4;--cap:#565a44;--badge:#A9502F;--sh:rgba(50,45,20,.26);--mark:rgba(206,176,86,.42)}
+.r-aris.dark{--ink:#F0EBDC;--sub:#BBB8A3;--panel:rgba(30,31,25,.90);--tab:rgba(52,52,40,.92);--line:rgba(214,203,160,.18);--accent:#CFB374;--onacc:#231A0B;--accent-ink:#E2C88D;--red:#C9735A;--hi:rgba(207,179,116,.14);--mat:#2D2E23;--cap:#E6E1C8;--badge:#F08C6C;--sh:rgba(0,0,0,.52);--mark:rgba(207,179,116,.36)}
+.r-aris nav{top:0;height:54px;align-items:flex-start;gap:3px;padding:0}
+.r-aris nav .item,.r-aris nav .mode{background:var(--tab);height:38px;border-radius:0 0 9px 9px;padding:4px 13px 0;box-shadow:0 4px 10px var(--sh);transition:height .25s ease}
+.r-aris nav .item:hover{height:44px}
+.r-aris nav .item.on{background:var(--panel);height:52px;box-shadow:0 6px 14px var(--sh),inset 0 -3px 0 var(--accent)}
+.r-aris nav .mode{width:40px;padding:4px 0 0}
+.r-aris .tasks{top:72px;background:var(--panel);border-radius:4px;box-shadow:0 14px 30px var(--sh);padding:14px 0 12px}
+.r-aris .tasks header{padding:0 20px 9px 22px;border-bottom:3px double var(--red)}
+.r-aris .tasks ul{position:relative}
+.r-aris .tasks ul::before{content:"";position:absolute;left:76px;top:0;bottom:-12px;width:1px;background:var(--red);opacity:.6}
+.r-aris .tasks li{height:45px;padding:0 18px 0 22px;border-bottom:1px solid var(--line)}
+.r-aris .tasks li time{width:68px;font-family:var(--mono)}
+.r-aris .tasks li.next{background:var(--hi)}
+.r-aris .sw{width:20px;height:20px;border-radius:3px;background:transparent;border:1.5px solid var(--accent)}
+.r-aris .sw::after{left:5px;top:1px;width:6px;height:12px;border-radius:0;background:none;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.r-aris .sw[aria-pressed=false]{background:transparent;border-color:var(--sub)}.r-aris .sw[aria-pressed=false]::after{left:5px;display:none}
+.r-aris .cards{top:380px}
+.r-aris .bar{background:var(--panel);border-radius:4px 4px 4px 4px;padding:0 14px;box-shadow:0 8px 18px var(--sh)}
+.r-aris .tabs{align-self:flex-end;gap:3px}
+.r-aris .tabs button{height:28px;border-radius:8px 8px 0 0;background:var(--tab)}
+.r-aris .tabs button.on{height:34px;background:var(--hi);box-shadow:inset 0 -2px 0 var(--accent)}
+.r-aris .find{border-bottom:1px dashed var(--sub);font-family:var(--mono)}
+.r-aris .cover{border-radius:3px}
+.r-aris .cover:nth-child(1){transform:rotate(-2.2deg)}.r-aris .cover:nth-child(2){transform:rotate(1.2deg)}.r-aris .cover:nth-child(3){transform:rotate(2.6deg)}
+.r-aris .cover:hover{transform:translateY(-5px) rotate(0)}
+.r-aris .result{border-radius:4px}
+.r-aris .result small{font-family:var(--mono)}
+.r-aris .music{top:630px;background:var(--panel);border-radius:4px;box-shadow:0 8px 18px var(--sh);border-left:6px solid var(--accent)}
+.r-aris .song small{font-family:var(--mono)}
+.r-aris .disc{background:radial-gradient(circle,var(--panel) 0 12%,var(--accent) 13% 36%,var(--ink) 37% 100%)}
+.r-aris .play{border-radius:4px}
+.r-aris .cast{background:var(--panel);border-radius:6px;box-shadow:0 8px 18px var(--sh)}
+.r-aris .face{border-radius:4px;border:1px solid #7C5C3E;box-shadow:0 1px 4px var(--sh)}
+.r-aris .face img{border-radius:2px}
+.r-aris .face.on{box-shadow:0 0 0 2px var(--accent);transform:translateY(3px)}
+.r-aris .sex{background:var(--tab);border-radius:6px}.r-aris .sex button{border-radius:4px}
+.r-aris .talk{background:var(--panel);border-radius:4px;grid-template-columns:112px 1fr}
+.r-aris .speaker{border-right:1px solid var(--red)}
+.r-aris .words{padding-left:24px}
+.r-aris .q{border-bottom:1px solid var(--line);padding-bottom:5px}
+.r-aris .words{gap:9px}
+.r-aris .mark{color:var(--accent-ink)}
+.r-aris .mark svg{width:36px;height:36px}
+.r-aris .answer{border-bottom:1px dashed var(--sub);padding:0 4px}
+.r-aris .go,.r-aris .later,.r-aris .edit,.r-aris .back-q{border-radius:4px}
+.r-aris .later,.r-aris .edit,.r-aris .back-q{border:1px solid var(--accent);box-shadow:inset 0 0 0 2px var(--panel),inset 0 0 0 3px var(--line)}
+
+/* ================= 알렉스: 레코드 다락방. tracklist, hi-fi keys, a turning record ================= */
+.r-alex{--hf:'Gugi','Do Hyeon',sans-serif;--hw:400;--bf:'Gmarket Sans','Do Hyeon',sans-serif;--bw:400;--qf:var(--bf);font-synthesis-weight:none}
+.r-alex.light{--ink:#202427;--sub:#666369;--panel:rgba(251,243,228,.94);--line:rgba(32,36,39,.15);--accent:#C2433B;--onacc:#FFF8EC;--accent-ink:#2B6F6A;--teal:#2F7A74;--sun:#E5A93C;--hi:rgba(47,122,116,.13);--mat:#FFFBF2;--cap:#4d4a50;--badge:#C2433B;--sh:rgba(60,30,20,.28);--mark:rgba(229,169,60,.45);--key:#202427;--keyink:#FBF3E4}
+.r-alex.dark{--ink:#F4F0FB;--sub:#BEB7D4;--panel:rgba(24,17,42,.86);--line:rgba(230,210,255,.16);--accent:#F070B4;--onacc:#2A0A1D;--accent-ink:#85E2E8;--teal:#6FD6DE;--sun:#FFCE63;--hi:rgba(111,214,222,.14);--mat:#221A3A;--cap:#EEE9FA;--badge:#FF8C78;--sh:rgba(0,0,0,.52);--mark:rgba(255,206,99,.38);--key:#F4F0FB;--keyink:#1A1230}
+.r-alex nav,.r-alex .tasks,.r-alex .bar,.r-alex .music,.r-alex .cast,.r-alex .talk,.r-alex .result{background:var(--panel);backdrop-filter:blur(10px)}
+.r-alex nav{border-radius:12px;padding:0 6px;gap:2px;box-shadow:0 5px 0 var(--sh)}
+.r-alex nav .item{border-radius:8px}
+.r-alex nav .item.on{background:var(--key);color:var(--keyink)}
+.r-alex .tasks{border-radius:14px;padding:30px 14px 10px;overflow:hidden;box-shadow:0 10px 24px var(--sh)}
+.r-alex .tasks::before{content:"";position:absolute;left:26px;right:26px;top:11px;height:4px;border-radius:2px;background:var(--core,#fff);
+ box-shadow:0 0 3px 1px var(--neon),0 0 9px 3px var(--neon),0 0 20px 7px var(--neon-soft),0 0 38px 10px var(--neon-soft);animation:neon 5.5s infinite}
+@keyframes neon{0%,100%{opacity:1}41%{opacity:1}42%{opacity:.55}43%{opacity:1}45%{opacity:.7}46%{opacity:1}70%{opacity:.9}}
+.r-alex.light{--neon:#FFEDB8;--neon-soft:rgba(255,230,160,.7);--core:#fff}
+.r-alex.dark{--neon:#FF4FD0;--neon-soft:rgba(190,90,255,.55)}
+/* by day the light is weak: the tube over the list keeps only a thin ivory rim, the card frames a softer colour */
+.r-alex.light .tasks::before{box-shadow:0 0 2px 1px var(--neon),0 0 7px 1px rgba(255,232,170,.45)}
+.r-alex .tasks header{padding:0 8px 8px;border-bottom:2px solid var(--ink)}
+.r-alex .tasks li{height:45px;padding:0 8px;border-radius:8px}
+.r-alex .tasks li+li{border-top:1px solid var(--line)}
+.r-alex .tasks li.next{background:var(--hi)}
+.r-alex .no{display:block;width:42px;font-family:var(--hf);font-size:21px;color:var(--accent)}
+.r-alex .tasks li b{order:1}.r-alex .tasks li em{order:2}
+.r-alex .tasks li time{order:3;margin-left:auto;width:auto;margin-right:14px}
+.r-alex .sw{order:4;margin-left:0;width:18px;height:18px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px var(--hi),0 0 10px var(--teal)}
+.r-alex .sw::after{display:none}
+.r-alex .sw[aria-pressed=false]{background:var(--line);box-shadow:0 0 0 3px var(--line)}
+/* by day a switch that is on takes the colour under it, with a thin green ring and a faint green light (the owner, 2026-12-31) */
+.r-alex.light .sw[aria-pressed=true]{background:transparent;box-shadow:0 0 0 1.5px rgba(47,122,116,.55),0 0 7px 2px rgba(47,122,116,.30)}
+.r-alex .bar{border-radius:12px;padding:0 14px}
+.r-alex .tabs button{border-radius:7px}
+.r-alex .tabs button.on{background:var(--key);color:var(--keyink)}
+.r-alex .find{border-radius:8px;border:1.5px solid var(--ink);height:28px}
+.r-alex .cover{border-radius:9px;border:2px solid var(--tube);box-shadow:0 0 6px 2px var(--glow),0 0 15px 5px color-mix(in srgb,var(--glow) 45%,transparent),inset 0 0 6px 1px color-mix(in srgb,var(--glow) 75%,transparent);padding-top:4px}
+.r-alex.dark .cover:nth-child(1){--tube:#FFD3F0;--glow:#FF4FD0}.r-alex.dark .cover:nth-child(2){--tube:#FFF2C4;--glow:#FFB92E}.r-alex.dark .cover:nth-child(3){--tube:#D2FBFF;--glow:#2FD6EC}
+.r-alex.light .cover{box-shadow:0 0 5px 2px var(--glow),0 0 11px 3px color-mix(in srgb,var(--glow) 32%,transparent),inset 0 0 5px 1px color-mix(in srgb,var(--glow) 65%,transparent)}
+.r-alex.light .cover{--tube:#fff;--glow:#FFC2EA}.r-alex.light .cover:nth-child(3n+2){--glow:#FFE7A3}.r-alex.light .cover:nth-child(3n){--glow:#B5EFE6}
+.r-alex .cover figcaption{line-height:24px}
+.r-alex .result{border-radius:12px}
+.r-alex .music{left:40px;top:626px;width:330px;height:46px;border-radius:23px;padding-left:5px;box-shadow:0 10px 24px var(--sh)}
+.r-alex .disc{width:36px;height:36px;background:radial-gradient(circle,var(--sun) 0 22%,transparent 23%),repeating-radial-gradient(circle,#141416 0 2px,#2e2e33 3px 4px);position:relative}
+.r-alex .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 40deg,rgba(255,255,255,.28) 60deg,transparent 80deg 220deg,rgba(255,255,255,.2) 240deg,transparent 260deg)}
+.r-alex .playing .disc,.r-alex.show .music.playing .disc{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.r-alex .play{width:32px;height:32px;border-radius:50%}
+.r-alex .song b,.r-alex .song small{line-height:1.3}
+.r-alex .cast{border-radius:16px;box-shadow:0 5px 0 var(--sh)}
+.r-alex .face,.r-alex .face img{border-radius:11px}
+.r-alex .face.on{outline:3px solid var(--accent);outline-offset:1px}
+.r-alex .sex{border:1.5px solid var(--ink);border-radius:10px}.r-alex .sex button{border-radius:6px}
+.r-alex .talk{border-radius:18px;overflow:hidden}
+.r-alex.dark .talk{background:#141119;backdrop-filter:none;color:#F5F2FA;--ink:#F5F2FA;--sub:#A9A2B8;--onacc:#2A0A1D}
+/* a thin neon tube round the dialogue box, like the card frames (the owner, 2026-12-31); by day a white tube with a yellow outer glow */
+.r-alex .talk{--tube:#fff;--glow:rgba(255,210,80,.8);box-shadow:0 0 0 2px var(--tube),0 0 6px 3px var(--glow),0 0 14px 5px rgba(255,214,90,.45),inset 0 0 5px 1px rgba(255,218,110,.55)}
+.r-alex.dark .talk{--tube:#FFD3F0;--glow:#FF4FD0;box-shadow:0 0 0 1.5px var(--tube),0 0 6px 2px var(--glow),0 0 16px 4px color-mix(in srgb,var(--glow) 40%,transparent),inset 0 0 6px 1px color-mix(in srgb,var(--glow) 65%,transparent)}
+.r-alex .speaker strong{color:var(--ink);font-size:20px;letter-spacing:.04em}
+.r-alex .bar h2{font-size:16px;letter-spacing:.03em}
+.r-alex .mark{border-radius:50%;background:var(--accent);color:var(--onacc)}
+.r-alex .words{padding-left:12px}
+.r-alex .q{font-weight:600}
+.r-alex .answer{border-radius:10px;border:1px solid var(--line);background:var(--mat)}
+.r-alex.dark .answer{border-color:rgba(255,255,255,.16);background:#221E2A}
+.r-alex .go,.r-alex .later,.r-alex .edit,.r-alex .back-q{border-radius:10px}
+.r-alex .later,.r-alex .edit,.r-alex .back-q{border:1px solid rgba(32,36,39,.3)}
+.r-alex.dark .later,.r-alex.dark .edit,.r-alex.dark .back-q{border-color:rgba(255,255,255,.30)}
+
+/* ================= in the app ================= */
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.p[hidden]{display:none}
+/* The portrait sits right of centre, pulled well in from the edge on wide windows. The drawings stop at their
+   own right edge, so that side fades out. */
+.who{right:calc((100% - 1360px) * .65 + 46px);top:0;bottom:70px;width:auto;height:auto;aspect-ratio:900/780}
+.who img.portrait{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 84px),rgba(0,0,0,.62) calc(100% - 36px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 84px),rgba(0,0,0,.62) calc(100% - 36px),transparent)}
+.talk{width:auto;right:40px}
+img:not([src]){visibility:hidden}
+.tasks li time{width:66px;flex:none;white-space:nowrap}
+.r-aris .tasks li time{width:84px}
+.r-aris .tasks ul::before{left:98px}
+.tasks li b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tasks li em{flex:none}
+.fixed{margin-left:auto;flex:none;font-size:11px;color:var(--sub);white-space:nowrap}
+.r-alex .tasks li .fixed{order:4;margin-left:0}
+.tasks li.empty{color:var(--sub);justify-content:center}
+.cover a{display:block}
+.covers .empty{align-self:flex-start;padding:10px 16px;font-size:13px;color:var(--sub);background:var(--panel);border-radius:10px}
+.result{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.result li{padding:0;cursor:auto}
+.result li a{display:flex;align-items:center;gap:11px;width:100%;height:100%;padding:0 8px}
+.result b{line-height:1.35}
+.song{border:0;background:none;text-align:left;min-width:0;flex:1;cursor:pointer}
+.song b,.song small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song b{font-weight:600}
+.speaker strong{white-space:nowrap}
+.done q{min-width:0}
+.snooze .go{display:inline-flex;align-items:center;justify-content:center}
+.fail{left:540px;top:22px;max-width:420px;padding:6px 14px;border-radius:16px;font-size:13px;color:var(--badge);background:var(--panel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 14px var(--sh)}
+
+/* the player tray: opens above the song bar; YouTube must stay visible while it plays */
+.pop{left:40px;bottom:12px;height:max(214px, calc(214px / var(--s,1)));width:var(--popw);z-index:7;display:flex;gap:10px;padding:6px;border-radius:14px;background:var(--panel);backdrop-filter:blur(22px);border:1px solid var(--line);box-shadow:0 16px 34px var(--sh)}
+.pop .slot{flex:0 0 max(250px, calc(206px / var(--s,1)));border-radius:8px;background:#000}
+.np{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.np .now{padding:0 4px}.np .now b{display:block;font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np .now span{display:block;min-height:1.4em;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .ctl{display:flex;align-items:center;gap:6px;padding:4px 0 6px}.np .ctl button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--hi)}
+.np .ctl button[data-ctl=play]{background:var(--accent);color:var(--onacc)}.np .ctl button:disabled{opacity:.45}
+.np .ctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.np .ctl small{margin-left:auto;padding-right:4px;font-size:11.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.np ol{flex:1;min-height:0;overflow:auto;list-style:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.np li button{display:flex;gap:8px;width:100%;align-items:center;min-height:28px;padding:0 6px;border-radius:7px;text-align:left;font-size:12.5px}.np li i{font-style:normal;width:18px;flex:none;color:var(--sub)}
+.np li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np li button[aria-current]{background:var(--hi);color:var(--accent-ink);font-weight:700}
+/* opening the tray: it comes in from the left edge and the question box makes room, both on the same curve */
+.rm{--popw:max(540px, calc(470px / var(--s,1)))}
+.pop{transform:translateX(calc(-100% - 40px));transition:transform .6s cubic-bezier(.45,.05,.2,1)}
+.rm.tray .pop{transform:none}
+.talk{transition:left .6s cubic-bezier(.45,.05,.2,1)}
+.rm.tray .talk{left:calc(56px + var(--popw))}
+.rm.tray .words{padding-right:18px}
+.rm.tray .go{min-width:0}
+.np .now{padding-top:2px}
+.np .ctl button.fold{display:flex;align-items:center;gap:2px;width:auto;height:30px;padding:0 11px 0 6px;border-radius:15px;font-size:12px;font-weight:700;white-space:nowrap}
+.np .ctl button.fold svg{width:15px;height:15px}
+/* bigger card news covers: the task rows are tighter and the song bar sits lower to make the room */
+.rm .tasks li{height:36px}
+.rm.r-alei .tasks{top:88px;padding:16px 30px 10px}
+.rm.r-alei .tasks header{padding-bottom:15px}
+.rm.r-aran .tasks{top:72px;padding:18px 30px 12px}
+.rm.r-aris .tasks{top:70px;padding:12px 0 8px}
+.rm.r-alex .tasks{top:76px;padding:27px 14px 8px}
+/* PC: the list sits midway between the menu tabs and the card news bar, however many rows it has
+   (the owner, 2026-12-31). top = the middle of that space; 알레이's also counts the 22px arch above its frame. */
+.view:not(.phone) .rm .tasks{translate:0 -50%}
+.view:not(.phone) .rm.r-alei .tasks{top:211px}
+.view:not(.phone) .rm.r-aran .tasks{top:199px}
+.view:not(.phone) .rm.r-aris .tasks{top:187px}
+.view:not(.phone) .rm.r-alex .tasks{top:195px}
+.rm .cards{top:336px}
+.rm.r-aris .cards{top:320px}
+.rm.r-alex .cards{top:328px}
+.rm .covers{margin-top:8px;height:246px;gap:14px}
+.rm .cover{width:140px;height:246px}
+.rm .cover img{width:128px;height:208px;margin:0 auto}
+.rm .cover figcaption{font-size:12px}
+.rm.r-alei .cover img{width:126px;height:206px}
+.rm.r-aran .cover{border-radius:70px 70px 12px 12px;padding:28px 5px 0}
+.rm.r-aran .cover img{width:128px;height:190px}
+.rm.r-aris .cover img{width:130px;height:208px}
+.rm .result{height:246px;margin-top:8px}
+.rm .music{top:640px}
+
+/* 알레이, 아란: smaller covers so the corners stay inside their frames and the song tray stays clear of them */
+.rm.r-alei .covers,.rm.r-aran .covers{height:230px;gap:18px}
+.rm.r-alei .cover,.rm.r-aran .cover{width:132px;height:230px}
+.rm.r-alei .cover{padding-top:15px}
+.rm.r-alei .cover img{width:104px;height:183px}
+.rm.r-alei .cover figcaption{line-height:30px}
+.rm.r-aran .cover{border-radius:66px 66px 12px 12px/34px 34px 12px 12px;padding:23px 5px 0}
+.rm.r-aran .cover img{width:116px;height:179px}
+.rm.r-aran .cover .fav{top:30px}
+.rm.r-aran .cover .dot{left:20px;top:9px}
+.rm.r-alei .result,.rm.r-aran .result{height:230px}
+/* whatever the window size, the open tray never touches the covers (--cfit is set by room.js) */
+.covers{transform-origin:50% 0;transition:transform .6s cubic-bezier(.45,.05,.2,1)}
+.rm.tray .covers{transform:scale(var(--cfit,1))}
+.pop{bottom:8px;height:max(214px, calc(214px / var(--s,1)))}
+.cover img{clip-path:inset(1.5% round 3px)}
+/* by night the little hearts are dark as well */
+.rm.dark .fav{background:rgba(28,20,32,.86);color:#F4EEF4}
+
+/* the month's budget at a glance: a small ring at the right of the character, above the question box */
+.purse{right:26px;bottom:166px;width:96px;height:96px;z-index:5}
+.purse a{position:relative;display:grid;place-items:center;width:100%;height:100%;background:var(--panel);backdrop-filter:blur(10px);border-radius:50%;box-shadow:0 8px 18px var(--sh);text-decoration:none;color:var(--ink);transition:transform .32s ease}
+.purse a:hover{transform:translateY(-3px)}
+.purse a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.purse svg{position:absolute;inset:0;margin:auto;width:78px;height:78px}
+.purse circle{fill:none;stroke-width:9}.purse .track{stroke:var(--line)}.purse .spent{stroke:var(--accent-ink);stroke-linecap:round}
+.purse .over .spent{stroke:#E8631A}.rm.dark .purse .over .spent{stroke:#FF9A4D}
+.purse b{position:relative;font-family:var(--hf);font-weight:var(--hw);font-size:19px;font-variant-numeric:tabular-nums}
+.r-alei .purse a{box-shadow:0 0 0 1.5px var(--rule),inset 0 0 0 4px var(--panel),inset 0 0 0 5px var(--rule),0 8px 16px var(--sh)}
+.r-alei .purse svg{width:74px;height:74px}
+.r-aran .purse a{border:1px solid var(--rim);box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px color-mix(in srgb,var(--rim) 45%,transparent),0 8px 18px var(--sh)}
+.r-aris .purse a{border-radius:6px}
+.r-alex .purse a{border-radius:22px;border:2px solid var(--core,#fff);box-shadow:0 0 6px 2px var(--neon),0 0 15px 5px var(--neon-soft),inset 0 0 6px 1px var(--neon-soft)}
+/* 구기 is a light display face: its titles get a little more weight */
+.r-alex h1,.r-alex .bar h2,.r-alex .speaker strong,.r-alex .no,.r-alex .purse b{-webkit-text-stroke:.25px currentColor}
+
+/* ================= phone: the character large at the top, everything else below it ================= */
+.view.phone::before{content:"";position:absolute;inset:-16px;background:var(--bg) center/cover;filter:blur(9px)}
+.view.phone .stage{overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+.view.phone .rm{position:relative;inset:auto;min-height:100%;overflow:visible;display:flex;flex-direction:column;gap:14px;
+  padding:calc(var(--hero) - 34px) var(--side,18px) calc(80px + env(safe-area-inset-bottom))}
+.view.phone .scenes{inset:0 0 auto;height:var(--hero)}
+.view.phone .scene{-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.view.phone .who{right:auto;left:50%;top:0;bottom:0;transform:translateX(-50%)}
+.view.phone .rm .p{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;flex:none}
+.view.phone .rm .cast{position:absolute;top:10px;right:10px;gap:6px;padding:5px 6px}
+.view.phone .face{width:38px;height:38px}
+.view.phone .rm .purse{position:absolute;top:calc(var(--hero) - 126px);right:12px;width:80px;height:80px}
+.view.phone .rm .purse svg{width:64px;height:64px}
+.view.phone .rm .purse b{font-size:16px}
+.view.phone .rm .purse{display:none}
+/* the picker shows only the character in the room until it is touched */
+.view.phone .cast:not(.open) .face:not(.on),.view.phone .cast:not(.open) .sex{display:none}
+.view.phone .cast:not(.open){padding:5px}
+/* the menu is one round button at the bottom right until it is touched */
+.view.phone .rm nav.p{position:fixed;left:auto;right:var(--side,18px);top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:2px;z-index:9;font-size:15px;border-radius:18px}
+.view.phone nav.p>:not(.burger){display:none}
+.view.phone .rm nav.p.open{width:172px;height:auto;padding:8px 8px 0;background:var(--mat)}
+.view.phone nav.p.open>.item,.view.phone nav.p.open>.mode{display:flex}
+.view.phone nav .item{height:44px;padding:0 14px;justify-content:flex-start;gap:4px;letter-spacing:0}
+.view.phone nav .item.on::after{left:6px;bottom:auto;top:50%;transform:translateY(-50%)}
+.view.phone nav .mode{width:auto;height:44px;flex:none;justify-content:start;padding:0 14px}
+.view.phone nav .burger{position:relative;display:grid;place-items:center;flex:none;width:100%;height:56px;color:var(--ink)}
+.view.phone nav.p.open>.burger{height:48px;justify-items:end;padding-right:9px}
+.view.phone nav .burger path.open,.view.phone nav.open .burger path.shut,.view.phone nav.open .pip{display:none}
+.view.phone nav.open .burger path.open{display:inline}
+.view.phone .pip{position:absolute;top:11px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--badge)}
+/* 아리스: the bookmarks become a small card of its own */
+.view.phone .r-aris nav.p{background:var(--panel);box-shadow:0 8px 18px var(--sh);border-radius:6px}
+.view.phone .r-aris nav .item,.view.phone .r-aris nav .mode,.view.phone .r-aris nav .item:hover{background:transparent;box-shadow:none;border-radius:4px;height:44px;padding:0 14px}
+.view.phone .r-aris nav .item.on{background:var(--tab);height:44px;box-shadow:inset 3px 0 0 var(--accent)}
+.view.phone .r-aris nav .item.on::after{content:none}
+.view.phone .rm .talk{order:1;height:auto;display:flex;flex-direction:column;gap:10px;padding:16px var(--side,18px)}
+.view.phone .speaker{flex-direction:row;justify-content:flex-start;gap:10px}
+.view.phone .mark{display:none}
+/* words start under the name and the buttons sit at the foot; the room kept is for two lines and a row of buttons */
+.view.phone .words{padding:0;gap:12px;justify-content:flex-start;min-height:114px}
+.view.phone .words>:not(.q){margin-top:auto}
+.view.phone .q{font-size:17px;line-height:26px}
+.view.phone .ask{flex-wrap:wrap;height:auto;gap:8px}
+.view.phone .answer{flex:1 0 100%;min-width:0;height:46px;font-size:16px}
+.view.phone .ask .go,.view.phone .ask .later,.view.phone .snooze .go,.view.phone .snooze .later{flex:1;min-width:0;height:44px}
+.view.phone .done{height:auto;flex-wrap:wrap}.view.phone .done q{flex-basis:100%;white-space:normal}.view.phone .done .edit{flex:1;min-width:0;height:44px;padding:0 8px}
+.view.phone .rm .tasks{order:2}
+.view.phone .rm .tasks li{height:44px}
+.view.phone .rm .cards{order:3}
+.view.phone .bar{flex-wrap:wrap;height:auto;min-height:44px;row-gap:4px;padding-block:6px}
+.view.phone .find,.view.phone .find:focus-within,.view.phone .cards.searching .find{width:100%;margin:0;height:36px}
+.view.phone .find input{font-size:16px}
+/* asked 2026-12-31: the name and the words sat a little left, and the date a little high (the date only in 아란's room) */
+.view.phone .rm .speaker{padding-left:8px;padding-right:6px}
+/* 알레이's name a little larger, on the speech's left edge and a touch lower (the owner, 2026-12-31) */
+.view.phone .rm.r-alei .speaker{padding-left:8px;margin:5px 0 -3px}
+.view.phone .rm.r-alei .speaker strong{font-size:21px;line-height:28px}
+/* the same room on both sides of the speech; '지난 답 보기' ends on the same line (the owner, 2026-12-31) */
+.view.phone .rm .q,.view.phone .rm .done q{padding-left:8px;padding-right:8px}
+.view.phone .rm.r-aran .tasks header{padding-top:8px}
+.view.phone .rm .bar{padding:12px 18px 16px}
+.view.phone .rm.r-alei .bar{padding:14px 24px 18px}
+.view.phone .rm.r-aran .bar{padding:12px 20px 18px;border-radius:28px}
+.view.phone .rm .covers{height:auto;overflow-x:auto;margin:4px calc(var(--side,18px) * -1) 0;padding:6px calc(var(--side,18px) + 4px) 14px;scrollbar-width:none;transform:none}
+.view.phone .cover{flex:none}
+.view.phone .rm .result{height:auto;max-height:260px}
+.view.phone .rm .music{order:4;height:56px}
+.view.phone .rm .pop{order:5;height:auto;flex-direction:column;transform:none;transition:none}
+.view.phone .pop .slot{flex:none;width:100%;aspect-ratio:16/9}
+.view.phone .np{flex:none}
+.view.phone .np ol{flex:none;height:240px}
+.view.phone .rm .fail{order:0;white-space:normal}
+.view.phone .answer::placeholder{font-size:14px}
+.view.phone .r-aris .speaker{border-right:0}
+@media(max-width:380px){.view.phone .answer::placeholder{font-size:13px}}
+/* ================= the three choices, the greeting and the past answers ================= */
+.choose{display:flex;align-items:center;gap:10px;height:40px}
+/* a long answer stays inside its button and breaks into two even lines (the owner, 2026-12-31) */
+.choose button{white-space:normal;line-height:1.2;text-wrap:balance;text-align:center}
+.q .hi{color:var(--accent-ink)}
+.hist{font-size:12px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;padding:2px 4px;white-space:nowrap}
+.hist:hover{color:var(--accent-ink)}
+.past{left:40px;bottom:164px;width:560px;max-height:430px;z-index:9;display:flex;flex-direction:column;background:var(--mat);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px var(--sh);transition:left .6s cubic-bezier(.45,.05,.2,1)}
+.rm.tray .past{left:calc(56px + var(--popw))}
+.past[hidden]{display:none}
+.past header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px 20px}
+.past h2{font-family:var(--hf);font-weight:var(--hw);font-size:19px}
+.past .x{width:32px;height:32px;font-size:20px;line-height:1;color:var(--sub)}
+.past ul{overflow-y:auto;padding:0 20px 12px;margin:0;list-style:none;overscroll-behavior:contain}
+.past li{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.past time{flex:none;width:76px;font-size:13px;line-height:22px;color:var(--sub)}
+.past li div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.past b{font-size:15px;line-height:22px;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
+.past small{font-size:12.5px;line-height:18px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.past>p{padding:4px 20px 20px;color:var(--sub);font-size:14px}
+.view.phone .choose{flex-wrap:wrap;height:auto;gap:8px}
+.view.phone .choose button{flex:1;min-width:0;height:44px;padding:2px 8px}
+.view.phone .choose [data-pick=idea]{flex:1 0 100%}
+.view.phone .hist{margin-left:auto;font-size:13px;padding:8px 2px}
+.view.phone .rm .past{order:1;width:auto;max-height:380px;left:auto}
+.burger{display:none}
+.view.phone nav .burger{display:grid}
+
+/* phone, asked 2026-12-31: a folded picker is just the face, the picked face never sits off centre, and the
+   alei list leaves room for its crest under the question box */
+.view.phone .rm .cast:not(.open){padding:0;height:auto;border:0;background:none;box-shadow:none;backdrop-filter:none}
+.view.phone .cast:not(.open)::before,.view.phone .cast:not(.open)::after{display:none}
+.view.phone .cast:not(.open) .face.on{width:42px;height:42px;padding:0;border:2px solid var(--edge);outline:0;box-shadow:0 3px 10px var(--sh)}
+/* the ring round the folded face is the room's own background, by day and by night (the owner, 2026-12-31) */
+.rm.r-alei.light{--edge:#FBF6EC}.rm.r-alei.dark{--edge:#1F0F17}.rm.r-aran.light{--edge:#FFFAF6}.rm.r-aran.dark{--edge:#281928}
+.rm.r-aris.light{--edge:#F9F5E8}.rm.r-aris.dark{--edge:#1E1F19}.rm.r-alex.light{--edge:#FBF3E4}.rm.r-alex.dark{--edge:#18112A}
+/* the thin brown line follows each picture's own corners (the owner, 2026-12-31) */
+.view.phone .rm.r-aris .cast:not(.open) .face.on img{border-radius:2.5px}.view.phone .rm.r-alex .cast:not(.open) .face.on img{border-radius:9.5px}
+.view.phone .rm .face:hover,.view.phone .rm .face.on{transform:none}
+.view.phone .rm.r-alei .tasks{margin-top:16px}
+.view.phone .rm .tasks li b{white-space:normal;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+
+/* a reaction waits to be touched; the hint sits at the lower right of the box */
+.talk .hist{position:relative;z-index:3}
+.past .edit{display:block;height:32px;padding:0 14px;margin-top:4px}
+
+/* PC (the owner, 2026-12-31): 지난 답 보기 sits in the lower right corner of the box, so the mark and the name stay centred.
+   The buttons' row keeps clear of it. */
+.view:not(.phone) .talk .hist{position:absolute;right:22px;bottom:13px;z-index:3}
+.view:not(.phone) .words>:not(.q){margin-right:88px}
+.view:not(.phone) .rm.r-aran .talk .hist{right:30px;bottom:15px}
