@@ -94,6 +94,8 @@ const cover = (c, big) => `<article class="cover${c.read_at ? '' : ' new'}">
   <a href="#card/${encodeURIComponent(c.id)}" data-open="${esc(c.id)}" aria-label="${esc(c.title)}${c.read_at ? '' : ', 안 읽음'}"><img alt="" data-pic="${esc(c.cover)}"></a>
   <button class="heart" aria-pressed="${!!c.favorite}" aria-label="찜하기" data-fav="${esc(c.id)}">${icon('heart')}</button>
   ${big ? `<h3>${esc(c.title)}</h3><p>${esc(c.project)} · <time>${dateLabel(c.date).replace(/ .요일/, '')}</time></p>` : ''}</article>`;
+// The projects that have card news, in name order, so EANNA stands before EANNA Lapis (asked 2026-12-31).
+const cardProjects = () => [...new Set(D.cards.map(c => c.project))].sort((a, b) => a.localeCompare(b, 'ko'));
 const chips = (list, on, key) => `<div class="chips" role="group">${list.map(x => `<button aria-pressed="${x === on}" data-${key}="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
 const empty = t => `<p class="empty">${t}</p>`;
 
@@ -106,7 +108,7 @@ function taskRow({ t, next }, i) {
 function home() {
   const off = turningOff().map(t => ({ t }));
   const rows = [...byNext().slice(0, off.length ? 3 : 4), ...off.slice(0, 1)];
-  const names = ['전체', ...new Set(D.cards.map(c => c.project))];
+  const names = ['전체', ...cardProjects()];
   const list = cardsNew().filter(c => S.project === '전체' || c.project === S.project).slice(0, 4);
   const sp = speech(S.who), f = form(S.who);
   const list_id = musicList();
@@ -186,7 +188,7 @@ function roomModel() {
   const who = S.who, off = turningOff().map(t => ({ t }));
   const rows = [...byNext().slice(0, off.length ? 3 : 4), ...off.slice(0, 1)];
   const [, mo, d, wd] = dateLabel(todayKey()).match(/(\d+)월 (\d+)일 (.+)/);
-  const projects = [...new Set(D.cards.map(c => c.project))];
+  const projects = cardProjects();
   return {
     who, name: CAST[who].name, mode: dark ? 'dark' : 'light', sex: form(who), rate: null,
     nav: TABS.map(([id, label]) => ({ id, label, n: id === 'asks' ? openAsks().length : id === 'cards' ? unread().length : 0 })),
@@ -251,7 +253,7 @@ function calendar() {
 }
 
 function cards() {
-  const names = ['전체', '안 읽음', '찜', ...new Set(D.cards.map(c => c.project))];
+  const names = ['전체', '안 읽음', '찜', ...cardProjects()];
   const f = S.cardFilter, list = cardsNew().filter(c => f === '전체' || (f === '안 읽음' ? !c.read_at : f === '찜' ? c.favorite : c.project === f));
   return `<div class="page"><header class="head"><h1>카드뉴스</h1></header>${chips(names, f, 'filter')}
   <div class="wall">${list.map(c => cover(c, true)).join('') || empty(f === '찜' ? '찜한 카드뉴스가 여기 모여요. 표지의 하트를 누르면 돼요.' : f === '안 읽음' ? '모두 읽었어요.' : '아직 카드뉴스가 없어요.')}</div></div>`;
@@ -329,11 +331,13 @@ const DECKS = {
   slide: { w: 360, h: 734, css: 'html,body{background:transparent!important}main{padding:0!important}.slide{padding:0!important}'
     + 'nav{margin-top:2px;padding:4px 10px;border-radius:30px;background:rgba(255,252,245,.95);box-shadow:0 2px 8px rgba(0,0,0,.22);color:#22293F}' },
   full: { w: 400, h: 760, css: '' },
+  // Magazine decks (2027-01): a 360x692 card on a grey page. Framed at exactly one card, so no grey edge shows.
+  mag: { w: 360, h: 692, css: 'html,body{background:transparent!important}' },
 };
 // Where a finger can turn the page, the deck's own arrow bar is put away (the owner, 2026-12-31). With a mouse it stays:
 // these decks have nothing else to click.
 const BARE = { track: { h: 656, css: 'body>.top{display:none!important}.track{padding:8px 0!important}' }, slide: { h: 690, css: 'nav{display:none!important}' } };
-const deckKind = page => /<[^>]+class="track"/.test(page) ? 'track' : /<div class="slide"/.test(page) ? 'slide' : 'full';
+const deckKind = page => /<[^>]+class="track"/.test(page) ? 'track' : /<div class="slide"/.test(page) ? 'slide' : /main\{[^}]*width:360px;height:692px/.test(page) ? 'mag' : 'full';
 // For any sideways strip, whatever the deck: a page that only peeks in from the side is not shown.
 const ONE = '<scr' + 'ipt>addEventListener("load",()=>{for(const el of document.body.querySelectorAll("*")){if(el.children.length<2||el.scrollWidth<=el.clientWidth+40||!/auto|scroll/.test(getComputedStyle(el).overflowX))continue;'
   // Page turns glide over about two thirds of a second.

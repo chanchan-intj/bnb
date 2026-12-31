@@ -50,7 +50,7 @@
 :root[data-who] .dock .mbar{background:var(--panel);box-shadow:0 8px 18px var(--sh)}
 :root[data-who] .dock.open .mbar{background:var(--sunk);box-shadow:none}
 :root[data-who] .wall .cover a{aspect-ratio:auto;background:var(--mat)}
-:root[data-who] .wall .cover img{aspect-ratio:9/16;height:auto}
+:root[data-who] .wall .cover img{aspect-ratio:360/692;height:auto}
 
 /* 알레이: 벨벳과 체스 */
 :root[data-who=alei] .tabs,:root[data-who=alei] .page,:root[data-who=alei] .two>section,:root[data-who=alei] .two>aside,:root[data-who=alei] .room>nav,:root[data-who=alei] .room>aside,:root[data-who=alei] .chat,:root[data-who=alei] .viewer>header,:root[data-who=alei] .dock.open{background:none;box-shadow:none;border:18px solid transparent;border-image:var(--frame) 22 fill / 18px stretch;border-radius:0}

@@ -70,7 +70,7 @@ li{display:flex;align-items:center}
 .result li{gap:11px;height:56px;padding:0 8px;cursor:pointer}
 .result li+li{border-top:1px solid var(--line)}
 .result li:hover{background:var(--hi)}
-.result img{width:30px;height:44px;object-fit:cover;flex:none}
+.result img{width:26px;height:50px;object-fit:cover;flex:none}
 .result b{display:block;font-size:13.5px;font-weight:600}
 .result small{font-size:11px;color:var(--sub)}
 .result mark{background:var(--mark);color:inherit;border-radius:2px}
@@ -390,7 +390,7 @@ img:not([src]){visibility:hidden}
 /* PC: the list sits midway between the menu tabs and the card news bar, however many rows it has
    (the owner, 2026-12-31). top = the middle of that space; 알레이's also counts the 22px arch above its frame. */
 .view:not(.phone) .rm .tasks{translate:0 -50%}
-.view:not(.phone) .rm.r-alei .tasks{top:211px}
+.view:not(.phone) .rm.r-alei .tasks{top:208px}
 .view:not(.phone) .rm.r-aran .tasks{top:199px}
 .view:not(.phone) .rm.r-aris .tasks{top:187px}
 .view:not(.phone) .rm.r-alex .tasks{top:195px}
@@ -408,17 +408,23 @@ img:not([src]){visibility:hidden}
 .rm .result{height:246px;margin-top:8px}
 .rm .music{top:640px}
 
-/* 알레이, 아란: smaller covers so the corners stay inside their frames and the song tray stays clear of them */
-.rm.r-alei .covers,.rm.r-aran .covers{height:230px;gap:18px}
-.rm.r-alei .cover,.rm.r-aran .cover{width:132px;height:230px}
-.rm.r-alei .cover{padding-top:15px}
-.rm.r-alei .cover img{width:104px;height:183px}
-.rm.r-alei .cover figcaption{line-height:30px}
-.rm.r-aran .cover{border-radius:66px 66px 12px 12px/34px 34px 12px 12px;padding:23px 5px 0}
-.rm.r-aran .cover img{width:116px;height:179px}
-.rm.r-aran .cover .fav{top:30px}
+/* Every cover picture has the card's own shape (360x692), so the whole cover shows with no bars and nothing cut
+   (asked 2026-12-31). The frames keep the corners inside and stay clear of the song bar; 알레이's is a little larger. */
+.rm.r-alei .cards{top:330px}
+.rm.r-alei .covers,.rm.r-aran .covers{height:252px;gap:18px}
+.rm.r-alei .cover{width:136px;height:252px;padding-top:12px}
+.rm.r-alei .cover img{width:110px;height:212px}
+.rm.r-alei .cover figcaption{line-height:27px}
+.rm.r-aran .cover{width:132px;height:252px;border-radius:66px 66px 12px 12px/34px 34px 12px 12px;padding:19px 5px 0}
+.rm.r-aran .cover img{width:108px;height:208px}
+.rm.r-aran .cover figcaption{line-height:25px}
+.rm.r-aran .cover .fav{top:26px}
 .rm.r-aran .cover .dot{left:20px;top:9px}
-.rm.r-alei .result,.rm.r-aran .result{height:230px}
+.rm.r-aris .covers,.rm.r-alex .covers{height:252px;gap:26px}
+.rm.r-aris .cover,.rm.r-alex .cover{width:132px;height:252px}
+.rm.r-aris .cover img,.rm.r-alex .cover img{width:116px;height:223px}
+.rm.r-aris .cover figcaption{line-height:23px}
+.rm .result{height:252px}
 /* whatever the window size, the open tray never touches the covers (--cfit is set by room.js) */
 .covers{transform-origin:50% 0;transition:transform .6s cubic-bezier(.45,.05,.2,1)}
 .rm.tray .covers{transform:scale(var(--cfit,1))}
