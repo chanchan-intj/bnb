@@ -156,7 +156,7 @@ export function createRoom({ picture, onClick, onAnswer, onLayout }) {
       old?.classList.add('leaving');
       if (still) el.draw(20);
     }
-    const img = now.querySelector('.portrait'), path = `img/room_${key}_${sex}_${sex === 'm' && /^(alei|aran)-/.test(key) ? 'v3' : 'v2'}.webp`;   // new name whenever a cut-out changes: the bucket is never overwritten
+    const img = now.querySelector('.portrait'), path = `img/room_${key}_${sex}_${sex === 'm' && /^(alei|aran)-/.test(key) ? 'v4' : 'v3'}.webp`;   // new name whenever a cut-out changes: the bucket is never overwritten
     if (img.dataset.pic !== path) {
       img.dataset.pic = path;
       picture(path).then(src => { if (img.dataset.pic === path) { img.src = src; img.hidden = false; } }).catch(() => { delete img.dataset.pic; });

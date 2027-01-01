@@ -86,7 +86,7 @@ function speech(who) {
 /* ---------- small pieces ---------- */
 // Small faces are drawn ahead of time at a few sizes. Shrinking the big drawing in the browser makes its fine lines jagged.
 const faceSize = [56, 84, 112].find(n => n >= 56 * devicePixelRatio) ?? 168;
-const face = (who, f = form(who)) => `<img class="face" alt="" data-pic="img/face_${who}_${f}_${faceSize}.webp">`;
+const face = (who, f = form(who)) => `<img class="face" alt="" data-pic="img/face_${who}_${f}_${faceSize}_v2.webp">`;
 const toggle = t => t.controllable
   ? `<button class="switch" role="switch" aria-checked="${isOn(t)}" aria-label="${esc(t.name)} 켜기" data-toggle="${esc(t.id)}"><i></i></button>`
   : '';
@@ -198,7 +198,7 @@ function roomModel() {
     filters: [['전체', '전체'], ...projects.map(p => [p, p.replace(/ 학습$/, '')])], filter: S.project,
     cards: cardsNew().map(c => ({ id: c.id, title: c.title, project: c.project, cover: c.cover, unread: !c.read_at, fav: !!c.favorite, date: c.date.slice(5).replace('-', '.') })),
     music: musicList() ? { title: ids.length ? songs[ids[at]]?.[0] ?? `${at + 1}번 곡` : '노래', sub: ids.length ? `${ids.length}곡 중 ${at + 1}번째` : '누르면 재생목록이 열려요', playing, open: S.musicOpen } : null,
-    cast: IDS.map(w => ({ who: w, name: CAST[w].name, pic: `img/face_${w}_${form(w)}_${faceSize}.webp` })),
+    cast: IDS.map(w => ({ who: w, name: CAST[w].name, pic: `img/face_${w}_${form(w)}_${faceSize}_v2.webp` })),
     talk: talkModel(who),
     past: S.past ? pastAnswers(who) : null,
     fail: failed().length ? `예약 작업 실패: ${failed().map(x => x.name).join(', ')}` : '',
